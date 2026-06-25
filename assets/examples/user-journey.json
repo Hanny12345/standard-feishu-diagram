@@ -1,0 +1,30 @@
+{
+  "title": "AI Fill User Journey",
+  "diagramType": "user-journey",
+  "stages": [
+    {
+      "id": "start",
+      "label": "Start",
+      "actions": ["Open assistant", "Upload files"],
+      "touchpoints": ["Chat panel", "File picker"],
+      "painPoints": ["Unsure what files are needed"],
+      "opportunities": ["Show checklist"]
+    },
+    {
+      "id": "draft",
+      "label": "Draft",
+      "actions": ["Review extracted fields"],
+      "touchpoints": ["Draft form"],
+      "painPoints": ["Missing fields are hard to spot"],
+      "opportunities": ["Highlight confidence"]
+    },
+    {
+      "id": "submit",
+      "label": "Submit",
+      "actions": ["Confirm and submit"],
+      "touchpoints": ["Confirmation page"],
+      "painPoints": ["Needs auditability"],
+      "opportunities": ["Generate trace record"]
+    }
+  ]
+}

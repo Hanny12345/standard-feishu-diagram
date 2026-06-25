@@ -1,0 +1,36 @@
+{
+  "title": "实时数仓数据流图",
+  "diagramType": "data-flow",
+  "direction": "LR",
+  "nodes": [
+    { "id": "app", "type": "source", "label": "App/Web 端", "description": "埋点 SDK" },
+    { "id": "server", "type": "source", "label": "业务后端", "description": "订单/支付 binlog" },
+    { "id": "iot", "type": "source", "label": "IoT 设备", "description": "设备遥测" },
+    { "id": "log_agent", "type": "processor", "label": "日志采集 Agent" },
+    { "id": "cdc", "type": "processor", "label": "CDC 同步", "description": "MySQL binlog 抽取" },
+    { "id": "kafka", "type": "queue", "label": "Kafka 数据总线" },
+    { "id": "ods_clean", "type": "processor", "label": "ODS 清洗", "description": "去重、脱敏、归一" },
+    { "id": "flink", "type": "processor", "label": "Flink 实时计算", "description": "窗口聚合、宽表拼接", "critical": true },
+    { "id": "doris", "type": "data-store", "label": "Doris 实时数仓", "description": "明细+汇总模型", "critical": true },
+    { "id": "hudi", "type": "data-store", "label": "Hudi 湖仓", "description": "离线明细归档" },
+    { "id": "bi", "type": "sink", "label": "BI 看板" },
+    { "id": "alarm", "type": "sink", "label": "实时告警", "description": "异常监控" },
+    { "id": "rec", "type": "sink", "label": "推荐系统", "description": "用户画像消费" },
+    { "id": "dlq", "type": "data-store", "label": "死信队列", "description": "脏数据暂存" }
+  ],
+  "edges": [
+    { "from": "app", "to": "log_agent", "label": "埋点事件流", "kind": "data" },
+    { "from": "iot", "to": "log_agent", "label": "设备遥测数据", "kind": "data" },
+    { "from": "server", "to": "cdc", "label": "业务库 binlog", "kind": "data" },
+    { "from": "log_agent", "to": "kafka", "label": "原始事件", "kind": "data" },
+    { "from": "cdc", "to": "kafka", "label": "变更数据 CDC", "kind": "data" },
+    { "from": "kafka", "to": "ods_clean", "label": "原始数据流", "kind": "data" },
+    { "from": "ods_clean", "to": "flink", "label": "清洗后明细", "kind": "data" },
+    { "from": "ods_clean", "to": "dlq", "label": "脏数据与异常记录", "kind": "error" },
+    { "from": "flink", "to": "doris", "label": "实时聚合结果", "kind": "data" },
+    { "from": "flink", "to": "hudi", "label": "明细入湖", "kind": "data" },
+    { "from": "doris", "to": "bi", "label": "查询指标结果集", "kind": "data" },
+    { "from": "flink", "to": "alarm", "label": "异常指标触发", "kind": "error" },
+    { "from": "doris", "to": "rec", "label": "用户行为特征", "kind": "data" }
+  ]
+}

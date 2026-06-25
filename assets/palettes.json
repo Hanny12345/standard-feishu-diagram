@@ -1,0 +1,21 @@
+{
+  "default": {
+    "canvas": "#F8FAFC",
+    "text": "#172033",
+    "mutedText": "#526174",
+    "primary": "#2563EB",
+    "primaryFill": "#DBEAFE",
+    "data": "#059669",
+    "dataFill": "#D1FAE5",
+    "decision": "#D97706",
+    "decisionFill": "#FEF3C7",
+    "error": "#DC2626",
+    "errorFill": "#FEE2E2",
+    "external": "#7C3AED",
+    "externalFill": "#EDE9FE",
+    "manual": "#64748B",
+    "manualFill": "#E2E8F0",
+    "boundary": "#E5E7EB",
+    "line": "#334155"
+  }
+}

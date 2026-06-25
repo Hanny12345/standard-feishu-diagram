@@ -1,0 +1,15 @@
+# 敏感信息：飞书画板 block_token 映射（含真实资源定位信息，不入库）
+assets/examples/test-suite/BOARD_TOKENS.md
+
+# 系统/编辑器
+.DS_Store
+*.swp
+.idea/
+.vscode/
+*.log
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

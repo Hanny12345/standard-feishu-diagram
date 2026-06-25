@@ -1,0 +1,17 @@
+{
+  "title": "AI Fill Deployment Diagram",
+  "diagramType": "uml-deployment",
+  "nodes": [
+    { "id": "browser", "type": "deployment-node", "label": "User browser", "external": true },
+    { "id": "web", "type": "deployment-node", "label": "Web runtime" },
+    { "id": "api", "type": "deployment-node", "label": "API cluster" },
+    { "id": "worker", "type": "deployment-node", "label": "Worker queue" },
+    { "id": "store", "type": "database", "label": "PostgreSQL" }
+  ],
+  "edges": [
+    { "from": "browser", "to": "web", "label": "HTTPS" },
+    { "from": "web", "to": "api", "label": "REST" },
+    { "from": "api", "to": "worker", "label": "enqueue" },
+    { "from": "worker", "to": "store", "label": "read/write" }
+  ]
+}

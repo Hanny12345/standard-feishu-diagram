@@ -1,0 +1,75 @@
+{
+  "title": "图床网盘领域类图",
+  "diagramType": "uml-class",
+  "direction": "LR",
+  "nodes": [
+    {
+      "id": "account",
+      "type": "class",
+      "label": "Account(抽象)",
+      "fields": ["id: string", "name: string", "createdAt: datetime"],
+      "methods": ["login()", "logout()"]
+    },
+    {
+      "id": "user",
+      "type": "class",
+      "label": "User",
+      "fields": ["email: string", "passwordHash: string", "quotaBytes: long"],
+      "methods": ["register()", "changePassword()", "useSpace()"]
+    },
+    {
+      "id": "admin",
+      "type": "class",
+      "label": "Admin",
+      "fields": ["role: string", "privileges: string[]"],
+      "methods": ["banUser()", "auditLog()"]
+    },
+    {
+      "id": "repo",
+      "type": "class",
+      "label": "Repository 仓库",
+      "fields": ["id: string", "ownerId: string", "name: string", "visibility: enum"],
+      "methods": ["create()", "rename()", "share()"]
+    },
+    {
+      "id": "folder",
+      "type": "class",
+      "label": "Folder",
+      "fields": ["id: string", "parentId: string", "name: string"],
+      "methods": ["mkdir()", "moveTo()", "list()"]
+    },
+    {
+      "id": "file",
+      "type": "class",
+      "label": "File",
+      "fields": ["id: string", "folderId: string", "filename: string", "size: long", "mime: string", "sha256: string"],
+      "methods": ["upload()", "download()", "rename()", "delete()"]
+    },
+    {
+      "id": "share",
+      "type": "class",
+      "label": "Share 分享",
+      "fields": ["id: string", "resourceId: string", "code: string", "expireAt: datetime"],
+      "methods": ["createLink()", "revoke()"]
+    },
+    {
+      "id": "permission",
+      "type": "class",
+      "label": "Permission",
+      "fields": ["id: string", "userId: string", "resourceId: string", "level: enum"],
+      "methods": ["grant()", "revoke()", "check()"]
+    }
+  ],
+  "edges": [
+    { "from": "user", "to": "account", "label": "继承" },
+    { "from": "admin", "to": "account", "label": "继承" },
+    { "from": "user", "to": "repo", "label": "拥有" },
+    { "from": "repo", "to": "folder", "label": "包含根目录" },
+    { "from": "folder", "to": "file", "label": "包含文件" },
+    { "from": "folder", "to": "folder", "label": "嵌套子目录" },
+    { "from": "share", "to": "file", "label": "可分享文件" },
+    { "from": "share", "to": "folder", "label": "可分享目录" },
+    { "from": "permission", "to": "user", "label": "授权给" },
+    { "from": "user", "to": "file", "label": "上传/下载" }
+  ]
+}

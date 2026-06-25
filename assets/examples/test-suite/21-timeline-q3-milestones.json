@@ -1,0 +1,14 @@
+{
+  "title": "Q3 产品关键里程碑时间线",
+  "diagramType": "timeline",
+  "milestones": [
+    { "id": "kickoff", "label": "项目立项与资源到位", "date": "2026-07-03" },
+    { "id": "design_freeze", "label": "方案评审与设计冻结", "date": "2026-07-18" },
+    { "id": "alpha", "label": "Alpha 内测(核心闭环)", "date": "2026-08-05", "critical": true },
+    { "id": "security", "label": "安全合规审计", "date": "2026-08-20" },
+    { "id": "beta", "label": "Beta 公测(10% 灰度)", "date": "2026-09-02", "critical": true },
+    { "id": "fix", "label": "反馈修复与性能压测", "date": "2026-09-15" },
+    { "id": "ga", "label": "正式发布 GA 全量", "date": "2026-09-25", "critical": true },
+    { "id": "retro", "label": "复盘与下季度规划", "date": "2026-09-30" }
+  ]
+}

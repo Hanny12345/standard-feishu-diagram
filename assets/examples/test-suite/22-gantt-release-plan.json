@@ -1,0 +1,20 @@
+{
+  "title": "6 周发版计划甘特图",
+  "diagramType": "gantt",
+  "tasks": [
+    { "id": "req", "label": "需求评审与拆解", "owner": "PM", "start": "2026-07-07", "end": "2026-07-11", "progress": 1 },
+    { "id": "design", "label": "交互与视觉设计", "owner": "设计", "start": "2026-07-10", "end": "2026-07-18", "progress": 0.9 },
+    { "id": "arch", "label": "技术方案设计", "owner": "架构", "start": "2026-07-11", "end": "2026-07-17", "progress": 0.8 },
+    { "id": "fe_dev", "label": "前端开发", "owner": "前端", "start": "2026-07-18", "end": "2026-08-01", "progress": 0.4 },
+    { "id": "be_dev", "label": "后端开发", "owner": "后端", "start": "2026-07-18", "end": "2026-08-05", "progress": 0.45 },
+    { "id": "api", "label": "前后端联调", "owner": "前后端", "start": "2026-08-01", "end": "2026-08-08", "progress": 0.1 },
+    { "id": "ut", "label": "单元测试补全", "owner": "研发", "start": "2026-07-25", "end": "2026-08-08", "progress": 0.2 },
+    { "id": "sit", "label": "系统集成测试", "owner": "测试", "start": "2026-08-06", "end": "2026-08-12", "progress": 0, "critical": true },
+    { "id": "perf", "label": "性能压测", "owner": "测试", "start": "2026-08-10", "end": "2026-08-14", "progress": 0 },
+    { "id": "bugfix", "label": "缺陷修复回归", "owner": "研发", "start": "2026-08-12", "end": "2026-08-15", "progress": 0, "critical": true },
+    { "id": "uat", "label": "UAT 验收", "owner": "PM/业务", "start": "2026-08-14", "end": "2026-08-16", "progress": 0 },
+    { "id": "gray", "label": "灰度发布(5%→30%)", "owner": "运维", "start": "2026-08-16", "end": "2026-08-18", "progress": 0, "critical": true },
+    { "id": "ga", "label": "全量发布", "owner": "运维", "start": "2026-08-18", "end": "2026-08-18", "progress": 0 },
+    { "id": "doc", "label": "文档与培训", "owner": "PM", "start": "2026-08-15", "end": "2026-08-19", "progress": 0 }
+  ]
+}

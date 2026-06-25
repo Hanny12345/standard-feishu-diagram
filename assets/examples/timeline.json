@@ -1,0 +1,10 @@
+{
+  "title": "AI Fill Launch Timeline",
+  "diagramType": "timeline",
+  "milestones": [
+    { "id": "m1", "label": "Prototype ready", "date": "2026-07-05" },
+    { "id": "m2", "label": "Internal pilot", "date": "2026-07-15" },
+    { "id": "m3", "label": "Feishu rollout", "date": "2026-07-28" },
+    { "id": "m4", "label": "Usage review", "date": "2026-08-10" }
+  ]
+}

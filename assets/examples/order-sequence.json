@@ -1,0 +1,18 @@
+{
+  "title": "Order creation sequence",
+  "diagramType": "sequence",
+  "participants": [
+    { "id": "user", "label": "User" },
+    { "id": "app", "label": "Mobile App" },
+    { "id": "api", "label": "Order API" },
+    { "id": "payment", "label": "Payment Provider" },
+    { "id": "queue", "label": "Event Queue" }
+  ],
+  "messages": [
+    { "from": "user", "to": "app", "label": "Tap place order", "kind": "sync" },
+    { "from": "app", "to": "api", "label": "POST /orders", "kind": "sync" },
+    { "from": "api", "to": "payment", "label": "Create payment intent", "kind": "sync" },
+    { "from": "payment", "to": "api", "label": "payment_intent.created", "kind": "return" },
+    { "from": "api", "to": "queue", "label": "Publish order.created", "kind": "async" }
+  ]
+}

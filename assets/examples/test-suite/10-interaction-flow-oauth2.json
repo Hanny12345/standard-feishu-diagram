@@ -1,0 +1,24 @@
+{
+  "title": "OAuth2 授权码流 · 编号交互流(对照时序图)",
+  "diagramType": "interaction-flow",
+  "direction": "LR",
+  "nodes": [
+    { "id": "user", "type": "actor", "label": "资源所有者(用户)" },
+    { "id": "browser", "type": "system", "label": "浏览器(前端)" },
+    { "id": "client", "type": "service", "label": "客户端应用", "critical": true },
+    { "id": "auth", "type": "system", "label": "授权服务器(Auth)" },
+    { "id": "resource", "type": "system", "label": "资源服务器(API)" }
+  ],
+  "edges": [
+    { "from": "browser", "to": "client", "label": "1. 进入受保护页面" },
+    { "from": "client", "to": "auth", "label": "2. 重定向到 /authorize 申请授权码" },
+    { "from": "auth", "to": "user", "label": "3. 展示授权同意页" },
+    { "from": "user", "to": "auth", "label": "4. 登录并同意授权" },
+    { "from": "auth", "to": "client", "label": "5. 回调返回 authorization_code", "kind": "async" },
+    { "from": "client", "to": "auth", "label": "6. POST /token 用 code 换令牌", "kind": "sync" },
+    { "from": "auth", "to": "client", "label": "7. 返回 access_token + refresh_token", "kind": "return" },
+    { "from": "client", "to": "resource", "label": "8. 带 Bearer token 调用 /api/user", "kind": "sync" },
+    { "from": "resource", "to": "client", "label": "9. 返回用户资料", "kind": "return" },
+    { "from": "client", "to": "auth", "label": "10. token 过期用 refresh_token 续期", "kind": "sync" }
+  ]
+}

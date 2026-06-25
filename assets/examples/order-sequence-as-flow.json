@@ -1,0 +1,19 @@
+{
+  "title": "Order creation interaction flow",
+  "diagramType": "service-dependency",
+  "direction": "LR",
+  "nodes": [
+    { "id": "user", "type": "actor", "label": "User" },
+    { "id": "app", "type": "service", "label": "Mobile App" },
+    { "id": "api", "type": "service", "label": "Order API" },
+    { "id": "payment", "type": "external", "label": "Payment Provider", "external": true },
+    { "id": "queue", "type": "queue", "label": "Event Queue" }
+  ],
+  "edges": [
+    { "from": "user", "to": "app", "label": "1. Tap place order", "kind": "sync" },
+    { "from": "app", "to": "api", "label": "2. POST /orders", "kind": "sync" },
+    { "from": "api", "to": "payment", "label": "3. Create payment intent", "kind": "sync" },
+    { "from": "payment", "to": "api", "label": "4. payment_intent.created", "kind": "return" },
+    { "from": "api", "to": "queue", "label": "5. Publish order.created", "kind": "async" }
+  ]
+}

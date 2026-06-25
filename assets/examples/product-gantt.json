@@ -1,0 +1,10 @@
+{
+  "title": "AI Fill Delivery Gantt",
+  "diagramType": "gantt",
+  "tasks": [
+    { "id": "research", "label": "Requirement research", "owner": "PM", "start": "2026-07-01", "end": "2026-07-05", "progress": 1 },
+    { "id": "model", "label": "Extraction model tuning", "owner": "AI", "start": "2026-07-04", "end": "2026-07-14", "progress": 0.45 },
+    { "id": "flow", "label": "Flow integration", "owner": "Backend", "start": "2026-07-10", "end": "2026-07-20", "progress": 0.2 },
+    { "id": "pilot", "label": "Pilot launch", "owner": "Ops", "start": "2026-07-21", "end": "2026-07-28", "critical": true }
+  ]
+}

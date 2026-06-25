@@ -1,0 +1,35 @@
+{
+  "title": "SealAI project capability map",
+  "diagramType": "capability-map",
+  "groups": [
+    { "id": "users", "label": "Users and roles" },
+    { "id": "platform", "label": "Core platform" },
+    { "id": "ai", "label": "AI and automation" },
+    { "id": "ops", "label": "Operations and governance" },
+    { "id": "data", "label": "Data and assets" },
+    { "id": "external", "label": "External integrations" },
+    { "id": "infra", "label": "Infrastructure foundation" }
+  ],
+  "nodes": [
+    { "id": "tenant-user", "type": "capability", "group": "users", "label": "Tenant users", "description": "Web users and tenant members" },
+    { "id": "tenant-admin", "type": "capability", "group": "users", "label": "Tenant admins", "description": "Configuration and management" },
+    { "id": "platform", "type": "platform", "group": "platform", "label": "SealAI platform", "description": "Multi-tenant AI expense review platform", "critical": true },
+    { "id": "forms", "type": "feature", "group": "platform", "label": "AI form filling", "description": "Dialog forms, auto completion, draft submission" },
+    { "id": "rules", "type": "feature", "group": "ai", "label": "Rules and knowledge", "description": "Rule training, version release, knowledge docs" },
+    { "id": "review", "type": "feature", "group": "ai", "label": "AI review", "description": "Document review and result callback" },
+    { "id": "ops", "type": "feature", "group": "ops", "label": "Platform operations", "description": "Tenant, billing, model, health, leads" },
+    { "id": "simulation", "type": "feature", "group": "ops", "label": "Simulation and insight", "description": "Batch replay, risk analysis, performance metrics" },
+    { "id": "assets", "type": "feature", "group": "data", "label": "Business data assets", "description": "Approvals, expenses, invoices, vouchers, archives" },
+    { "id": "integrations", "type": "external", "group": "external", "label": "External systems", "description": "Feishu, DingTalk, WeCom, webhooks, open API", "external": true },
+    { "id": "infra", "type": "foundation", "group": "infra", "label": "AI and infrastructure", "description": "LLM, document understanding, PostgreSQL, Redis, OSS, OTel" }
+  ],
+  "edges": [
+    { "from": "tenant-user", "to": "platform", "label": "uses platform" },
+    { "from": "tenant-admin", "to": "ops", "label": "manages tenant" },
+    { "from": "forms", "to": "review", "label": "submits draft" },
+    { "from": "rules", "to": "review", "label": "provides policy" },
+    { "from": "review", "to": "assets", "label": "writes result", "kind": "data" },
+    { "from": "integrations", "to": "platform", "label": "syncs data" },
+    { "from": "infra", "to": "platform", "label": "supports runtime" }
+  ]
+}

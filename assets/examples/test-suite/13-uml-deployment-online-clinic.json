@@ -1,0 +1,35 @@
+{
+  "title": "在线医院问诊系统 · 部署图",
+  "diagramType": "uml-deployment",
+  "direction": "LR",
+  "nodes": [
+    { "id": "cloud", "type": "deployment-node", "label": "公有云 VPC", "description": "生产环境" },
+    { "id": "k8s", "type": "deployment-node", "label": "Kubernetes 集群", "description": "业务容器编排" },
+    { "id": "api_pod", "type": "component", "label": "问诊 API 服务 Pod", "critical": true },
+    { "id": "ws_pod", "type": "component", "label": "IM/信令 Pod" },
+    { "id": "worker_pod", "type": "component", "label": "处方审核 Worker" },
+    { "id": "ingress", "type": "component", "label": "Ingress 网关 + WAF", "critical": true },
+    { "id": "rds", "type": "database", "label": "RDS MySQL 主从" },
+    { "id": "redis", "type": "database", "label": "Redis 集群" },
+    { "id": "kafka", "type": "queue", "label": "Kafka 集群" },
+    { "id": "oss", "type": "database", "label": "OSS 影像存储", "description": "检查报告/影像" },
+    { "id": "hospital_dc", "type": "deployment-node", "label": "医院机房(合规专区)", "description": "数据不出院" },
+    { "id": "his", "type": "component", "label": "院内 HIS 服务器", "external": true },
+    { "id": "pacs", "type": "component", "label": "PACS 影像服务器", "external": true },
+    { "id": "cdn", "type": "external", "label": "CDN + RTC 边缘节点", "external": true },
+    { "id": "pay", "type": "external", "label": "第三方支付网关", "external": true }
+  ],
+  "edges": [
+    { "from": "ingress", "to": "api_pod", "label": "转发 HTTPS 流量" },
+    { "from": "ingress", "to": "ws_pod", "label": "转发 WebSocket" },
+    { "from": "api_pod", "to": "rds", "label": "读写业务数据", "kind": "data" },
+    { "from": "api_pod", "to": "redis", "label": "读写缓存", "kind": "data" },
+    { "from": "api_pod", "to": "kafka", "label": "发布领域事件", "kind": "async" },
+    { "from": "kafka", "to": "worker_pod", "label": "消费处方审核任务", "kind": "async" },
+    { "from": "api_pod", "to": "oss", "label": "存取报告影像", "kind": "data" },
+    { "from": "ws_pod", "to": "cdn", "label": "信令与媒体中继" },
+    { "from": "api_pod", "to": "pay", "label": "发起支付请求" },
+    { "from": "api_pod", "to": "his", "label": "专线同步处方", "kind": "data" },
+    { "from": "his", "to": "pacs", "label": "调阅院内影像", "kind": "data" }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "title": "AI form filling ER diagram",
+  "diagramType": "er",
+  "nodes": [
+    { "id": "tenant", "type": "entity", "label": "Tenant", "fields": ["string id", "string name"] },
+    { "id": "user", "type": "entity", "label": "User", "fields": ["string id", "string tenant_id", "string role"] },
+    { "id": "form_template", "type": "entity", "label": "FormTemplate", "fields": ["string id", "string tenant_id", "string schema_version"] },
+    { "id": "fill_session", "type": "entity", "label": "FillSession", "fields": ["string id", "string user_id", "string template_id", "string status"] },
+    { "id": "form_draft", "type": "entity", "label": "FormDraft", "fields": ["string id", "string session_id", "string payload", "datetime updated_at"] },
+    { "id": "rule_set", "type": "entity", "label": "RuleSet", "fields": ["string id", "string template_id", "string version"] }
+  ],
+  "edges": [
+    { "from": "tenant", "to": "user", "label": "owns", "cardinality": "||--o{" },
+    { "from": "tenant", "to": "form_template", "label": "defines", "cardinality": "||--o{" },
+    { "from": "user", "to": "fill_session", "label": "starts", "cardinality": "||--o{" },
+    { "from": "form_template", "to": "fill_session", "label": "uses", "cardinality": "||--o{" },
+    { "from": "fill_session", "to": "form_draft", "label": "produces", "cardinality": "||--||" },
+    { "from": "form_template", "to": "rule_set", "label": "has", "cardinality": "||--o{" }
+  ]
+}

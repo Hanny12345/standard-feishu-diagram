@@ -1,0 +1,38 @@
+{
+  "title": "在线教育 SaaS 系统上下文图",
+  "diagramType": "system-context",
+  "direction": "LR",
+  "nodes": [
+    { "id": "platform", "type": "system", "label": "在线教育平台", "description": "面向 C 端的在线学习与授课核心系统", "critical": true },
+    { "id": "student", "type": "actor", "label": "学员" },
+    { "id": "teacher", "type": "actor", "label": "讲师" },
+    { "id": "admin", "type": "actor", "label": "教务管理员" },
+    { "id": "lms", "type": "system", "label": "课程与 LMS 子系统", "description": "课程目录、章节、学习进度" },
+    { "id": "live", "type": "system", "label": "直播课堂子系统", "description": "排课、推拉流、课堂互动" },
+    { "id": "cert", "type": "system", "label": "证书与学分子系统", "description": "结业证书、学分与积分" },
+    { "id": "data", "type": "database", "label": "学习数据中心", "description": "行为日志、成绩、画像" },
+    { "id": "payment", "type": "external", "label": "支付网关", "description": "微信/支付宝", "external": true },
+    { "id": "livecdn", "type": "external", "label": "直播 CDN", "external": true },
+    { "id": "im", "type": "external", "label": "IM 与 RTC 服务", "external": true },
+    { "id": "oss", "type": "external", "label": "对象存储", "external": true },
+    { "id": "sms", "type": "external", "label": "短信通知服务", "external": true },
+    { "id": "sso", "type": "external", "label": "企业 SSO / 企微", "external": true }
+  ],
+  "edges": [
+    { "from": "student", "to": "platform", "label": "选课与学习" },
+    { "from": "teacher", "to": "platform", "label": "授课与答疑" },
+    { "from": "admin", "to": "platform", "label": "排课与教务" },
+    { "from": "platform", "to": "lms", "label": "管理课程内容" },
+    { "from": "platform", "to": "live", "label": "调度直播课堂" },
+    { "from": "platform", "to": "cert", "label": "颁发证书学分" },
+    { "from": "platform", "to": "data", "label": "读写学习记录", "kind": "data" },
+    { "from": "live", "to": "livecdn", "label": "推拉直播流" },
+    { "from": "live", "to": "im", "label": "课堂互动消息" },
+    { "from": "live", "to": "oss", "label": "录播回放存储" },
+    { "from": "student", "to": "payment", "label": "完成课程支付" },
+    { "from": "platform", "to": "payment", "label": "发起支付订单" },
+    { "from": "payment", "to": "platform", "label": "支付结果回调", "kind": "async" },
+    { "from": "platform", "to": "sms", "label": "开课与到课提醒", "kind": "async" },
+    { "from": "sso", "to": "platform", "label": "统一身份登录", "kind": "async" }
+  ]
+}

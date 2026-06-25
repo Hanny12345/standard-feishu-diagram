@@ -1,0 +1,20 @@
+{
+  "title": "Q3 需求优先级矩阵(影响 × 工作量)",
+  "diagramType": "priority-matrix",
+  "axes": { "x": "工作量 →", "y": "业务影响 ↑" },
+  "quadrants": ["Quick wins 快赢", "重大项目 重点投入", "待办 填充", "低优先级 暂缓"],
+  "items": [
+    { "id": "onboard", "label": "新手引导优化", "x": 0.3, "y": 0.82 },
+    { "id": "share", "label": "分享裂变活动", "x": 0.35, "y": 0.75 },
+    { "id": "notif", "label": "推送策略优化", "x": 0.22, "y": 0.68 },
+    { "id": "pay", "label": "支付转化漏斗", "x": 0.28, "y": 0.9, "critical": true },
+    { "id": "ai", "label": "AI 写作助手", "x": 0.78, "y": 0.85, "critical": true },
+    { "id": "collab", "label": "协同编辑 2.0", "x": 0.82, "y": 0.78 },
+    { "id": "search", "label": "智能搜索", "x": 0.7, "y": 0.88 },
+    { "id": "intl", "label": "海外多语言", "x": 0.85, "y": 0.6 },
+    { "id": "export", "label": "导出格式扩充", "x": 0.4, "y": 0.4 },
+    { "id": "theme", "label": "主题换肤", "x": 0.35, "y": 0.3 },
+    { "id": "emoji", "label": "自定义表情", "x": 0.2, "y": 0.35 },
+    { "id": "logov2", "label": "品牌 Logo 重设计", "x": 0.75, "y": 0.25 }
+  ]
+}

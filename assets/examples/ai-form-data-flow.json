@@ -1,0 +1,23 @@
+{
+  "title": "AI form filling data flow",
+  "diagramType": "data-flow",
+  "direction": "LR",
+  "nodes": [
+    { "id": "user", "type": "external", "label": "User" },
+    { "id": "assistant", "type": "process", "label": "AI form assistant" },
+    { "id": "extractor", "type": "process", "label": "Field extraction" },
+    { "id": "rules", "type": "data-store", "label": "Rule base" },
+    { "id": "samples", "type": "data-store", "label": "Historical samples" },
+    { "id": "draft", "type": "data-store", "label": "Draft form" },
+    { "id": "business", "type": "external", "label": "Business system" }
+  ],
+  "edges": [
+    { "from": "user", "to": "assistant", "label": "intent and attachments" },
+    { "from": "assistant", "to": "extractor", "label": "raw text and files" },
+    { "from": "extractor", "to": "rules", "label": "field candidates" },
+    { "from": "rules", "to": "assistant", "label": "validation rules" },
+    { "from": "samples", "to": "assistant", "label": "similar form examples" },
+    { "from": "assistant", "to": "draft", "label": "completed field values" },
+    { "from": "draft", "to": "business", "label": "approved form payload" }
+  ]
+}

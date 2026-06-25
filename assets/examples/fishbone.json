@@ -1,0 +1,11 @@
+{
+  "title": "AI Fill Draft Quality Fishbone",
+  "diagramType": "fishbone",
+  "problem": "Draft quality unstable",
+  "categories": [
+    { "label": "Input", "causes": ["Missing attachments", "Ambiguous user intent"] },
+    { "label": "Model", "causes": ["Low confidence extraction", "Poor context window"] },
+    { "label": "Rules", "causes": ["Incomplete validation", "Outdated samples"] },
+    { "label": "Process", "causes": ["No manual review gate", "Weak audit trail"] }
+  ]
+}

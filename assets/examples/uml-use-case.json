@@ -1,0 +1,19 @@
+{
+  "title": "AI Fill Use Case Diagram",
+  "diagramType": "uml-use-case",
+  "system": "AI Fill Assistant",
+  "nodes": [
+    { "id": "user", "type": "actor", "label": "Tenant user" },
+    { "id": "ops", "type": "actor", "label": "Operations" },
+    { "id": "start", "type": "use-case", "label": "Start fill task" },
+    { "id": "review", "type": "use-case", "label": "Review draft" },
+    { "id": "submit", "type": "use-case", "label": "Submit to business system" },
+    { "id": "audit", "type": "use-case", "label": "Inspect audit trail" }
+  ],
+  "edges": [
+    { "from": "user", "to": "start", "label": "uses" },
+    { "from": "user", "to": "review", "label": "uses" },
+    { "from": "user", "to": "submit", "label": "uses" },
+    { "from": "ops", "to": "audit", "label": "uses" }
+  ]
+}

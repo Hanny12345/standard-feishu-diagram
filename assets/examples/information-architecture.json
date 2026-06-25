@@ -1,0 +1,19 @@
+{
+  "title": "AI Fill Information Architecture",
+  "diagramType": "information-architecture",
+  "nodes": [
+    { "id": "home", "type": "root", "label": "Workspace" },
+    { "id": "tasks", "type": "section", "label": "Fill tasks" },
+    { "id": "templates", "type": "section", "label": "Templates" },
+    { "id": "audit", "type": "section", "label": "Audit records" },
+    { "id": "draft", "type": "page", "label": "Draft detail" },
+    { "id": "review", "type": "page", "label": "Manual review" }
+  ],
+  "edges": [
+    { "from": "home", "to": "tasks", "label": "contains" },
+    { "from": "home", "to": "templates", "label": "contains" },
+    { "from": "home", "to": "audit", "label": "contains" },
+    { "from": "tasks", "to": "draft", "label": "opens" },
+    { "from": "draft", "to": "review", "label": "needs review" }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Order fulfillment swimlane",
+  "diagramType": "swimlane",
+  "direction": "LR",
+  "lanes": [
+    { "id": "user", "label": "User" },
+    { "id": "app", "label": "App" },
+    { "id": "order", "label": "Order Service" },
+    { "id": "warehouse", "label": "Warehouse" }
+  ],
+  "nodes": [
+    { "id": "start", "type": "start", "lane": "user", "label": "Submit order" },
+    { "id": "checkout", "type": "process", "lane": "app", "label": "Validate checkout" },
+    { "id": "create", "type": "process", "lane": "order", "label": "Create order" },
+    { "id": "reserve", "type": "process", "lane": "warehouse", "label": "Reserve inventory" },
+    { "id": "done", "type": "end", "lane": "order", "label": "Ready to fulfill" }
+  ],
+  "edges": [
+    { "from": "start", "to": "checkout", "label": "Submit cart" },
+    { "from": "checkout", "to": "create", "label": "Validated payload" },
+    { "from": "create", "to": "reserve", "label": "Reserve items", "kind": "async" },
+    { "from": "reserve", "to": "done", "label": "Inventory locked" }
+  ]
+}

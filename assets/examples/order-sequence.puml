@@ -1,0 +1,14 @@
+@startuml
+title Order creation sequence
+actor User
+participant "Mobile App" as App
+participant "Order API" as API
+participant "Payment Provider" as Payment
+queue "Event Queue" as Queue
+
+User -> App: Tap place order
+App -> API: POST /orders
+API -> Payment: Create payment intent
+Payment --> API: payment_intent.created
+API ->> Queue: Publish order.created
+@enduml

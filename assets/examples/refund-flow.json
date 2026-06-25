@@ -1,0 +1,22 @@
+{
+  "title": "Refund handling flow",
+  "diagramType": "flowchart",
+  "direction": "LR",
+  "nodes": [
+    { "id": "start", "type": "start", "label": "User submits refund" },
+    { "id": "check", "type": "decision", "label": "Order refundable?" },
+    { "id": "approve", "type": "process", "label": "Create refund request" },
+    { "id": "payment", "type": "process", "label": "Call payment provider" },
+    { "id": "success", "type": "end", "label": "Refund completed" },
+    { "id": "reject", "type": "end", "label": "Reject request" },
+    { "id": "manual", "type": "manual", "label": "Manual review" }
+  ],
+  "edges": [
+    { "from": "start", "to": "check", "label": "Submit request" },
+    { "from": "check", "to": "approve", "label": "yes", "kind": "condition" },
+    { "from": "check", "to": "reject", "label": "no", "kind": "condition" },
+    { "from": "approve", "to": "payment", "label": "Send refund order", "kind": "sync" },
+    { "from": "payment", "to": "success", "label": "Provider confirms" },
+    { "from": "payment", "to": "manual", "label": "Provider error", "kind": "error" }
+  ]
+}

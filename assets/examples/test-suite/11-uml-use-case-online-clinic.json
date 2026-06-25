@@ -1,0 +1,41 @@
+{
+  "title": "在线医院问诊系统 · 用例图",
+  "diagramType": "uml-use-case",
+  "system": "在线问诊系统",
+  "nodes": [
+    { "id": "patient", "type": "actor", "label": "患者" },
+    { "id": "doctor", "type": "actor", "label": "医生" },
+    { "id": "pharmacist", "type": "actor", "label": "药师" },
+    { "id": "receptionist", "type": "actor", "label": "导诊客服" },
+    { "id": "uc_register", "type": "use-case", "label": "注册建档" },
+    { "id": "uc_triage", "type": "use-case", "label": "智能导诊分诊" },
+    { "id": "uc_book", "type": "use-case", "label": "预约挂号" },
+    { "id": "uc_pay_reg", "type": "use-case", "label": "支付挂号费" },
+    { "id": "uc_video", "type": "use-case", "label": "视频问诊" },
+    { "id": "uc_chat", "type": "use-case", "label": "图文问诊" },
+    { "id": "uc_rx", "type": "use-case", "label": "开具电子处方" },
+    { "id": "uc_review_rx", "type": "use-case", "label": "处方审核" },
+    { "id": "uc_pharmacy", "type": "use-case", "label": "在线购药配送" },
+    { "id": "uc_followup", "type": "use-case", "label": "复诊随访" },
+    { "id": "uc_medical_record", "type": "use-case", "label": "查看电子病历" }
+  ],
+  "edges": [
+    { "from": "patient", "to": "uc_register", "label": "完成" },
+    { "from": "patient", "to": "uc_triage", "label": "选择" },
+    { "from": "patient", "to": "uc_book", "label": "发起" },
+    { "from": "patient", "to": "uc_pay_reg", "label": "支付" },
+    { "from": "patient", "to": "uc_video", "label": "参与" },
+    { "from": "patient", "to": "uc_chat", "label": "参与" },
+    { "from": "patient", "to": "uc_pharmacy", "label": "下单" },
+    { "from": "patient", "to": "uc_medical_record", "label": "查阅" },
+    { "from": "receptionist", "to": "uc_triage", "label": "辅助" },
+    { "from": "doctor", "to": "uc_video", "label": "接诊" },
+    { "from": "doctor", "to": "uc_chat", "label": "接诊" },
+    { "from": "doctor", "to": "uc_rx", "label": "开方" },
+    { "from": "doctor", "to": "uc_followup", "label": "随访" },
+    { "from": "doctor", "to": "uc_medical_record", "label": "维护" },
+    { "from": "uc_rx", "to": "uc_review_rx", "label": "送审" },
+    { "from": "pharmacist", "to": "uc_review_rx", "label": "审核" },
+    { "from": "uc_review_rx", "to": "uc_pharmacy", "label": "通过后发药" }
+  ]
+}

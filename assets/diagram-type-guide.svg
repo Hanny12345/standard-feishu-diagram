@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1320" viewBox="0 0 1680 1320">
+  <rect width="1680" height="1320" fill="#F8FAFC"/>
+  <text x="72" y="82" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="800" fill="#172033">Standard Feishu Diagram 支持图表类型</text>
+  <text x="72" y="126" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="500" fill="#526174">按图表大类选择：先确认你要表达的内容，再选择最合适的标准图。</text>
+
+  <defs>
+    <style>
+      .cat { font-family: Inter, Arial, sans-serif; font-size: 20px; font-weight: 800; fill: #172033; }
+      .diagram { font-family: Inter, Arial, sans-serif; font-size: 16px; font-weight: 800; fill: #172033; }
+      .desc { font-family: Inter, Arial, sans-serif; font-size: 15px; font-weight: 500; fill: #526174; }
+      .hint { font-family: Inter, Arial, sans-serif; font-size: 17px; font-weight: 500; fill: #526174; }
+    </style>
+  </defs>
+
+  <g font-family="Inter, Arial, sans-serif">
+    <g transform="translate(72 178)">
+      <rect width="480" height="364" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+      <rect width="480" height="54" rx="14" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.4"/>
+      <text x="24" y="36" class="cat">流程与路径类</text>
+      <text x="24" y="86" class="diagram">流程图</text>
+      <text x="24" y="112" class="desc">用于表达一件事情从开始到结束的步骤、分支和异常路径。</text>
+      <text x="24" y="150" class="diagram">决策树</text>
+      <text x="24" y="176" class="desc">用于表达一组规则如何逐层判断，并最终得到不同结果。</text>
+      <text x="24" y="214" class="diagram">泳道图</text>
+      <text x="24" y="240" class="desc">用于表达多个角色、团队或系统在同一流程中的职责分工。</text>
+      <text x="24" y="278" class="diagram">用户关键路径</text>
+      <text x="24" y="304" class="desc">用于表达用户完成核心目标时最关键、最短的操作路径。</text>
+      <text x="24" y="342" class="diagram">页面流程图 / 用户旅程图</text>
+      <text x="24" y="368" class="desc">用于表达页面跳转关系，或用户在各阶段的行为、触点和痛点。</text>
+    </g>
+
+    <g transform="translate(600 178)">
+      <rect width="480" height="364" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+      <rect width="480" height="54" rx="14" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.4"/>
+      <text x="24" y="36" class="cat">系统交互与架构类</text>
+      <text x="24" y="86" class="diagram">系统上下文图</text>
+      <text x="24" y="112" class="desc">用于表达一个系统的边界，以及它和用户、外部系统的关系。</text>
+      <text x="24" y="150" class="diagram">服务依赖图</text>
+      <text x="24" y="176" class="desc">用于表达服务、模块、数据库、队列之间的调用和依赖关系。</text>
+      <text x="24" y="214" class="diagram">数据流图</text>
+      <text x="24" y="240" class="desc">用于表达数据在系统之间如何产生、加工、流转和存储。</text>
+      <text x="24" y="278" class="diagram">时序图 / 交互流</text>
+      <text x="24" y="304" class="desc">用于表达 API、事件、回调等交互在时间顺序上的发生过程。</text>
+      <text x="24" y="342" class="diagram">UML 用例 / 组件 / 部署图</text>
+      <text x="24" y="368" class="desc">用于表达系统参与者、软件组件或运行环境之间的结构关系。</text>
+    </g>
+
+    <g transform="translate(1128 178)">
+      <rect width="480" height="364" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+      <rect width="480" height="54" rx="14" fill="#D1FAE5" stroke="#059669" stroke-width="1.4"/>
+      <text x="24" y="36" class="cat">数据与模型类</text>
+      <text x="24" y="86" class="diagram">ER 图</text>
+      <text x="24" y="112" class="desc">用于表达数据库表、业务实体、字段和实体之间的关系。</text>
+      <text x="24" y="150" class="diagram">UML 类图</text>
+      <text x="24" y="176" class="desc">用于表达类、属性、方法，以及类之间的继承、组合或依赖。</text>
+      <text x="24" y="214" class="diagram">状态机图</text>
+      <text x="24" y="240" class="desc">用于表达一个对象在生命周期中有哪些状态，以及如何迁移。</text>
+    </g>
+
+    <g transform="translate(72 610)">
+      <rect width="480" height="318" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+      <rect width="480" height="54" rx="14" fill="#F1F5F9" stroke="#64748B" stroke-width="1.4"/>
+      <text x="24" y="36" class="cat">产品结构与知识类</text>
+      <text x="24" y="86" class="diagram">能力地图 / 功能全景</text>
+      <text x="24" y="112" class="desc">用于表达产品或系统有哪些功能模块，以及它们如何分组。</text>
+      <text x="24" y="150" class="diagram">信息架构 / 站点图</text>
+      <text x="24" y="176" class="desc">用于表达页面、内容或导航之间的层级结构。</text>
+      <text x="24" y="214" class="diagram">思维导图</text>
+      <text x="24" y="240" class="desc">用于围绕一个主题发散、整理概念，并形成知识结构。</text>
+      <text x="24" y="278" class="diagram">组织结构图</text>
+      <text x="24" y="304" class="desc">用于表达团队、角色、岗位之间的层级和汇报关系。</text>
+    </g>
+
+    <g transform="translate(600 610)">
+      <rect width="480" height="318" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+      <rect width="480" height="54" rx="14" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+      <text x="24" y="36" class="cat">计划与路线类</text>
+      <text x="24" y="86" class="diagram">时间线 / 里程碑</text>
+      <text x="24" y="112" class="desc">用于表达关键事件、版本节点或决策点按时间发生的顺序。</text>
+      <text x="24" y="150" class="diagram">甘特图</text>
+      <text x="24" y="176" class="desc">用于表达任务的开始结束时间、持续周期、依赖和进度。</text>
+      <text x="24" y="214" class="diagram">产品路线图</text>
+      <text x="24" y="240" class="desc">用于表达产品在不同阶段、版本或周期中的目标和主题。</text>
+    </g>
+
+    <g transform="translate(1128 610)">
+      <rect width="480" height="318" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+      <rect width="480" height="54" rx="14" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.4"/>
+      <text x="24" y="36" class="cat">分析与决策类</text>
+      <text x="24" y="86" class="diagram">矩阵 / 四象限</text>
+      <text x="24" y="112" class="desc">用于按照两个维度比较对象，例如价值、成本、影响或风险。</text>
+      <text x="24" y="150" class="diagram">优先级矩阵</text>
+      <text x="24" y="176" class="desc">用于对需求、任务或方案进行优先级排序和取舍。</text>
+      <text x="24" y="214" class="diagram">鱼骨图</text>
+      <text x="24" y="240" class="desc">用于围绕一个问题拆解可能原因，并进行根因分析。</text>
+    </g>
+
+    <g transform="translate(72 1000)">
+      <rect width="1536" height="214" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+      <text x="28" y="42" font-size="22" font-weight="800" fill="#172033">快速选择口诀</text>
+      <text x="28" y="84" class="hint">讲步骤选流程图；讲规则选决策树；讲责任分工选泳道图；讲页面跳转选页面流程图。</text>
+      <text x="28" y="124" class="hint">讲系统关系选上下文图或依赖图；讲数据流转选数据流图；讲调用顺序选时序图或交互流。</text>
+      <text x="28" y="164" class="hint">讲数据结构选 ER 图；讲状态变化选状态机图；讲排期规划选时间线、甘特图或路线图。</text>
+      <text x="28" y="204" class="hint">讲比较取舍选矩阵；讲问题原因选鱼骨图；讲体验过程选用户旅程图。</text>
+    </g>
+
+    <g transform="translate(72 1270)">
+      <text x="0" y="0" font-size="15" fill="#526174">提示：不确定该选哪种图时，直接描述需求，skill 会先推荐合适图表，再绘制到飞书画板。</text>
+    </g>
+  </g>
+</svg>

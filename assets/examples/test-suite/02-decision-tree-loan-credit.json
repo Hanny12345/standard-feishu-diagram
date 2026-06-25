@@ -1,0 +1,36 @@
+{
+  "title": "贷款授信决策规则树",
+  "diagramType": "decision-tree",
+  "direction": "TB",
+  "nodes": [
+    { "id": "start", "type": "start", "label": "申请人提交授信申请" },
+    { "id": "age", "type": "decision", "label": "年龄 ≥ 22 且 ≤ 60？" },
+    { "id": "reject_age", "type": "end", "label": "拒绝：年龄不符" },
+    { "id": "credit_score", "type": "decision", "label": "央行征信分 ≥ 650？" },
+    { "id": "reject_score", "type": "end", "label": "拒绝：征信不足" },
+    { "id": "overdue", "type": "decision", "label": "近 2 年逾期 ≥ 3 次？" },
+    { "id": "reject_overdue", "type": "end", "label": "拒绝：历史逾期过多" },
+    { "id": "income", "type": "decision", "label": "月收入 ≥ 月供 2 倍？" },
+    { "id": "manual_review", "type": "end", "label": "转人工复审" },
+    { "id": "debt_ratio", "type": "decision", "label": "负债率 ≤ 50%？" },
+    { "id": "reject_debt", "type": "end", "label": "拒绝：负债率过高" },
+    { "id": "amount_tier", "type": "decision", "label": "申请额度 ≥ 30 万？" },
+    { "id": "approve_small", "type": "end", "label": "通过：小额自动放款" },
+    { "id": "approve_large", "type": "end", "label": "通过：大额需抵押面签" }
+  ],
+  "edges": [
+    { "from": "start", "to": "age", "label": "进入风控引擎" },
+    { "from": "age", "to": "credit_score", "label": "是", "kind": "condition" },
+    { "from": "age", "to": "reject_age", "label": "否", "kind": "condition" },
+    { "from": "credit_score", "to": "overdue", "label": "是", "kind": "condition" },
+    { "from": "credit_score", "to": "reject_score", "label": "否", "kind": "condition" },
+    { "from": "overdue", "to": "reject_overdue", "label": "是", "kind": "condition" },
+    { "from": "overdue", "to": "income", "label": "否", "kind": "condition" },
+    { "from": "income", "to": "debt_ratio", "label": "是", "kind": "condition" },
+    { "from": "income", "to": "manual_review", "label": "否，收入临界", "kind": "condition" },
+    { "from": "debt_ratio", "to": "amount_tier", "label": "是", "kind": "condition" },
+    { "from": "debt_ratio", "to": "reject_debt", "label": "否", "kind": "condition" },
+    { "from": "amount_tier", "to": "approve_large", "label": "是，大额", "kind": "condition" },
+    { "from": "amount_tier", "to": "approve_small", "label": "否，小额", "kind": "condition" }
+  ]
+}

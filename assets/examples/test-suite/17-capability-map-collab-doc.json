@@ -1,0 +1,41 @@
+{
+  "title": "在线协同文档 · 能力地图",
+  "diagramType": "capability-map",
+  "direction": "LR",
+  "groups": [
+    { "id": "entry", "label": "入口与身份" },
+    { "id": "edit", "label": "编辑与内容" },
+    { "id": "collab", "label": "协作与沟通" },
+    { "id": "perm", "label": "权限与安全" },
+    { "id": "storage", "label": "存储与发布" },
+    { "id": "ai", "label": "AI 与智能化" },
+    { "id": "ext", "label": "集成与生态" },
+    { "id": "infra", "label": "基础设施" }
+  ],
+  "nodes": [
+    { "id": "workspace", "type": "platform", "group": "entry", "label": "协同文档平台", "critical": true, "description": "多端在线文档核心" },
+    { "id": "auth", "type": "capability", "group": "entry", "label": "统一登录与组织", "description": "SSO/组织架构/账号" },
+    { "id": "doc_edit", "type": "feature", "group": "edit", "label": "富文本编辑器", "description": "所见即所得排版" },
+    { "id": "block", "type": "feature", "group": "edit", "label": "Block 体系", "description": "画板/表格/代码/多维表" },
+    { "id": "multicursor", "type": "feature", "group": "collab", "label": "多人实时协同", "description": "光标/选区/冲突合并" },
+    { "id": "comment", "type": "feature", "group": "collab", "label": "评论与@提及", "description": "行内批注与任务" },
+    { "id": "history", "type": "feature", "group": "collab", "label": "版本与历史", "description": "修订/回滚/对比" },
+    { "id": "share_perm", "type": "capability", "group": "perm", "label": "权限管理", "description": "分享/水印/外链管控" },
+    { "id": "security", "type": "capability", "group": "perm", "label": "安全与审计", "description": "审计日志/密级" },
+    { "id": "space", "type": "feature", "group": "storage", "label": "知识库与目录", "description": "树形空间/移动/快捷方式" },
+    { "id": "publish", "type": "feature", "group": "storage", "label": "发布与导出", "description": "网页发布/PDF/Word" },
+    { "id": "ai_write", "type": "feature", "group": "ai", "label": "AI 写作助手", "description": "续写/润色/摘要/翻译" },
+    { "id": "ai_search", "type": "feature", "group": "ai", "label": "AI 智能搜索", "description": "语义检索/问答" },
+    { "id": "open_api", "type": "external", "group": "ext", "label": "开放平台与机器人", "description": "Webhook/机器人/三方应用", "external": true },
+    { "id": "sync_engine", "type": "foundation", "group": "infra", "label": "协同同步引擎", "description": "CRDT/OT/长连接" },
+    { "id": "infra_base", "type": "foundation", "group": "infra", "label": "基础设施底座", "description": "存储/计算/监控/容灾" }
+  ],
+  "edges": [
+    { "from": "auth", "to": "workspace", "label": "支撑登录" },
+    { "from": "sync_engine", "to": "multicursor", "label": "提供实时同步" },
+    { "from": "block", "to": "doc_edit", "label": "组合成正文" },
+    { "from": "ai_write", "to": "doc_edit", "label": "增强写作" },
+    { "from": "open_api", "to": "workspace", "label": "扩展能力" },
+    { "from": "infra_base", "to": "workspace", "label": "运行支撑" }
+  ]
+}

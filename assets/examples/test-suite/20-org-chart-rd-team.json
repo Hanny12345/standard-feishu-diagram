@@ -1,0 +1,42 @@
+{
+  "title": "产研团队组织架构",
+  "diagramType": "org-chart",
+  "direction": "LR",
+  "nodes": [
+    { "id": "ceo", "type": "root", "label": "CEO" },
+    { "id": "cto", "type": "team", "label": "CTO 技术 VP" },
+    { "id": "cpo", "type": "team", "label": "CPO 产品 VP" },
+    { "id": "fe", "type": "team", "label": "前端团队", "description": "15 人" },
+    { "id": "fe_lead", "type": "role", "label": "前端负责人" },
+    { "id": "be", "type": "team", "label": "后端团队", "description": "24 人" },
+    { "id": "be_lead", "type": "role", "label": "后端负责人" },
+    { "id": "mobile", "type": "team", "label": "移动端团队", "description": "10 人" },
+    { "id": "qa", "type": "team", "label": "测试团队", "description": "12 人" },
+    { "id": "qa_lead", "type": "role", "label": "测试负责人" },
+    { "id": "devops", "type": "team", "label": "运维/SRE", "description": "6 人" },
+    { "id": "data", "type": "team", "label": "数据/AI", "description": "8 人" },
+    { "id": "pm", "type": "team", "label": "产品经理团队", "description": "9 人" },
+    { "id": "pm_lead", "type": "role", "label": "产品总监" },
+    { "id": "design", "type": "team", "label": "设计团队", "description": "7 人" },
+    { "id": "design_lead", "type": "role", "label": "设计总监" },
+    { "id": "pmo", "type": "role", "label": "PMO 项目管理", "description": "矩阵汇报" }
+  ],
+  "edges": [
+    { "from": "ceo", "to": "cto", "label": "分管" },
+    { "from": "ceo", "to": "cpo", "label": "分管" },
+    { "from": "cto", "to": "fe", "label": "管辖" },
+    { "from": "fe", "to": "fe_lead", "label": "负责人" },
+    { "from": "cto", "to": "be", "label": "管辖" },
+    { "from": "be", "to": "be_lead", "label": "负责人" },
+    { "from": "cto", "to": "mobile", "label": "管辖" },
+    { "from": "cto", "to": "qa", "label": "管辖" },
+    { "from": "qa", "to": "qa_lead", "label": "负责人" },
+    { "from": "cto", "to": "devops", "label": "管辖" },
+    { "from": "cto", "to": "data", "label": "管辖" },
+    { "from": "cpo", "to": "pm", "label": "管辖" },
+    { "from": "pm", "to": "pm_lead", "label": "负责人" },
+    { "from": "cpo", "to": "design", "label": "管辖" },
+    { "from": "design", "to": "design_lead", "label": "负责人" },
+    { "from": "pmo", "to": "cto", "label": "矩阵汇报" }
+  ]
+}

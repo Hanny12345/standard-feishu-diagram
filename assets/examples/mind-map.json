@@ -1,0 +1,21 @@
+{
+  "title": "AI Fill Knowledge Mind Map",
+  "diagramType": "mind-map",
+  "nodes": [
+    { "id": "root", "type": "root", "label": "AI 填单" },
+    { "id": "input", "type": "topic", "label": "输入材料" },
+    { "id": "extract", "type": "topic", "label": "字段抽取" },
+    { "id": "rules", "type": "topic", "label": "规则校验" },
+    { "id": "submit", "type": "topic", "label": "提交归档" },
+    { "id": "files", "type": "topic", "label": "文件/文本" },
+    { "id": "history", "type": "topic", "label": "历史样本" }
+  ],
+  "edges": [
+    { "from": "root", "to": "input", "label": "包含" },
+    { "from": "root", "to": "extract", "label": "包含" },
+    { "from": "root", "to": "rules", "label": "包含" },
+    { "from": "root", "to": "submit", "label": "包含" },
+    { "from": "input", "to": "files", "label": "来源" },
+    { "from": "extract", "to": "history", "label": "参考" }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "title": "AI form filling decision tree",
+  "diagramType": "decision-tree",
+  "direction": "TB",
+  "nodes": [
+    { "id": "start", "type": "start", "label": "Receive fill request" },
+    { "id": "has_context", "type": "decision", "label": "Enough context?" },
+    { "id": "ask_more", "type": "process", "label": "Ask user for missing info" },
+    { "id": "has_template", "type": "decision", "label": "Template matched?" },
+    { "id": "manual_template", "type": "process", "label": "Route to manual template setup" },
+    { "id": "passes_rules", "type": "decision", "label": "Draft passes rules?" },
+    { "id": "submit", "type": "end", "label": "Submit draft" },
+    { "id": "review", "type": "end", "label": "Send to review" }
+  ],
+  "edges": [
+    { "from": "start", "to": "has_context", "label": "extract fields" },
+    { "from": "has_context", "to": "has_template", "label": "yes" },
+    { "from": "has_context", "to": "ask_more", "label": "no" },
+    { "from": "has_template", "to": "passes_rules", "label": "yes" },
+    { "from": "has_template", "to": "manual_template", "label": "no" },
+    { "from": "passes_rules", "to": "submit", "label": "yes" },
+    { "from": "passes_rules", "to": "review", "label": "no" }
+  ]
+}

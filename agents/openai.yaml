@@ -1,0 +1,4 @@
+interface:
+  display_name: "Standard Feishu Diagram"
+  short_description: "Recommend and draw standard editable Feishu diagrams"
+  default_prompt: "Use $standard-feishu-diagram to recommend the right diagram type, explain why, then draw and validate a standard editable Feishu whiteboard diagram."

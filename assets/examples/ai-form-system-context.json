@@ -1,0 +1,22 @@
+{
+  "title": "AI form filling system context",
+  "diagramType": "system-context",
+  "direction": "LR",
+  "nodes": [
+    { "id": "user", "type": "actor", "label": "Tenant user", "external": true },
+    { "id": "admin", "type": "actor", "label": "Tenant admin", "external": true },
+    { "id": "platform", "type": "system", "label": "SealAI platform" },
+    { "id": "assistant", "type": "service", "label": "AI form assistant" },
+    { "id": "rules", "type": "database", "label": "Rules and samples" },
+    { "id": "llm", "type": "external", "label": "LLM provider", "external": true },
+    { "id": "business", "type": "external", "label": "Business system", "external": true }
+  ],
+  "edges": [
+    { "from": "user", "to": "platform", "label": "submits fill request" },
+    { "from": "admin", "to": "platform", "label": "configures rules" },
+    { "from": "platform", "to": "assistant", "label": "starts form session" },
+    { "from": "assistant", "to": "rules", "label": "reads rules and samples" },
+    { "from": "assistant", "to": "llm", "label": "requests extraction" },
+    { "from": "assistant", "to": "business", "label": "submits approved form" }
+  ]
+}

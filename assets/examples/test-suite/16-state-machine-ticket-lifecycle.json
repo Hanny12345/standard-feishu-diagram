@@ -1,0 +1,36 @@
+{
+  "title": "工单生命周期状态机",
+  "diagramType": "state-machine",
+  "direction": "LR",
+  "nodes": [
+    { "id": "start", "type": "start", "label": "工单创建" },
+    { "id": "open", "type": "state", "label": "待受理" },
+    { "id": "assigned", "type": "state", "label": "已分配处理人" },
+    { "id": "processing", "type": "state", "label": "处理中" },
+    { "id": "pending_reply", "type": "state", "label": "待用户回复" },
+    { "id": "resolved", "type": "state", "label": "已解决待确认" },
+    { "id": "reopened", "type": "state", "label": "已重开", "critical": true },
+    { "id": "escalated", "type": "state", "label": "已升级(超时)", "critical": true },
+    { "id": "closed", "type": "state", "label": "已关闭" },
+    { "id": "cancelled", "type": "terminal", "label": "已撤销" },
+    { "id": "__end", "type": "end", "label": "终态" }
+  ],
+  "edges": [
+    { "from": "start", "to": "open", "label": "提交工单" },
+    { "from": "open", "to": "assigned", "label": "分派 / 自动路由" },
+    { "from": "assigned", "to": "processing", "label": "处理人接单" },
+    { "from": "processing", "to": "pending_reply", "label": "需补充信息 [提问]" },
+    { "from": "pending_reply", "to": "processing", "label": "用户回复" },
+    { "from": "pending_reply", "to": "escalated", "label": "超时未回复 [24h]", "kind": "error" },
+    { "from": "processing", "to": "resolved", "label": "提交解决方案" },
+    { "from": "resolved", "to": "pending_reply", "label": "等待用户确认" },
+    { "from": "resolved", "to": "closed", "label": "用户确认解决" },
+    { "from": "resolved", "to": "reopened", "label": "用户未解决 / 驳回", "kind": "error" },
+    { "from": "reopened", "to": "processing", "label": "重新处理" },
+    { "from": "escalated", "to": "processing", "label": "主管介入处理" },
+    { "from": "open", "to": "cancelled", "label": "用户撤销" },
+    { "from": "assigned", "to": "cancelled", "label": "误单撤销" },
+    { "from": "closed", "to": "__end", "label": "归档" },
+    { "from": "cancelled", "to": "__end", "label": "归档" }
+  ]
+}

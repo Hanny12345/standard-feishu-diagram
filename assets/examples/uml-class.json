@@ -1,0 +1,31 @@
+{
+  "title": "AI Fill Domain Class Diagram",
+  "diagramType": "uml-class",
+  "nodes": [
+    {
+      "id": "form",
+      "type": "class",
+      "label": "FormDraft",
+      "fields": ["id: string", "status: DraftStatus", "fields: Field[]"],
+      "methods": ["validate()", "submit()"]
+    },
+    {
+      "id": "field",
+      "type": "class",
+      "label": "Field",
+      "fields": ["name: string", "value: string", "confidence: number"],
+      "methods": ["markMissing()"]
+    },
+    {
+      "id": "rule",
+      "type": "class",
+      "label": "ValidationRule",
+      "fields": ["code: string", "severity: string"],
+      "methods": ["check(field)"]
+    }
+  ],
+  "edges": [
+    { "from": "form", "to": "field", "label": "contains" },
+    { "from": "rule", "to": "field", "label": "validates" }
+  ]
+}

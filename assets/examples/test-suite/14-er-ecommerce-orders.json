@@ -1,0 +1,127 @@
+{
+  "title": "电商订单库 ER 图",
+  "diagramType": "er",
+  "direction": "LR",
+  "nodes": [
+    {
+      "id": "user",
+      "type": "entity",
+      "label": "用户 user",
+      "fields": [
+        { "name": "id", "type": "bigint", "key": "PK" },
+        { "name": "phone", "type": "string" },
+        { "name": "nickname", "type": "string" },
+        { "name": "member_level", "type": "string" },
+        { "name": "created_at", "type": "datetime" }
+      ]
+    },
+    {
+      "id": "address",
+      "type": "entity",
+      "label": "收货地址 address",
+      "fields": [
+        { "name": "id", "type": "bigint", "key": "PK" },
+        { "name": "user_id", "type": "bigint", "key": "FK" },
+        { "name": "province_city", "type": "string" },
+        { "name": "detail", "type": "string" },
+        { "name": "is_default", "type": "boolean" }
+      ]
+    },
+    {
+      "id": "order",
+      "type": "entity",
+      "label": "订单 order",
+      "critical": true,
+      "fields": [
+        { "name": "id", "type": "bigint", "key": "PK" },
+        { "name": "order_no", "type": "string" },
+        { "name": "user_id", "type": "bigint", "key": "FK" },
+        { "name": "address_id", "type": "bigint", "key": "FK" },
+        { "name": "coupon_id", "type": "bigint", "key": "FK" },
+        { "name": "total_amount", "type": "decimal" },
+        { "name": "status", "type": "string" },
+        { "name": "paid_at", "type": "datetime" }
+      ]
+    },
+    {
+      "id": "order_item",
+      "type": "entity",
+      "label": "订单项 order_item",
+      "fields": [
+        { "name": "id", "type": "bigint", "key": "PK" },
+        { "name": "order_id", "type": "bigint", "key": "FK" },
+        { "name": "sku_id", "type": "bigint", "key": "FK" },
+        { "name": "quantity", "type": "int" },
+        { "name": "unit_price", "type": "decimal" }
+      ]
+    },
+    {
+      "id": "product",
+      "type": "entity",
+      "label": "商品 product",
+      "fields": [
+        { "name": "id", "type": "bigint", "key": "PK" },
+        { "name": "spu_name", "type": "string" },
+        { "name": "category_id", "type": "bigint", "key": "FK" },
+        { "name": "brand", "type": "string" },
+        { "name": "shelf_status", "type": "string" }
+      ]
+    },
+    {
+      "id": "sku",
+      "type": "entity",
+      "label": "规格 SKU",
+      "fields": [
+        { "name": "id", "type": "bigint", "key": "PK" },
+        { "name": "product_id", "type": "bigint", "key": "FK" },
+        { "name": "spec", "type": "string" },
+        { "name": "price", "type": "decimal" },
+        { "name": "stock", "type": "int" }
+      ]
+    },
+    {
+      "id": "category",
+      "type": "entity",
+      "label": "类目 category",
+      "fields": [
+        { "name": "id", "type": "bigint", "key": "PK" },
+        { "name": "parent_id", "type": "bigint", "key": "FK" },
+        { "name": "name", "type": "string" }
+      ]
+    },
+    {
+      "id": "coupon",
+      "type": "entity",
+      "label": "优惠券 coupon",
+      "fields": [
+        { "name": "id", "type": "bigint", "key": "PK" },
+        { "name": "name", "type": "string" },
+        { "name": "denomination", "type": "decimal" },
+        { "name": "expire_at", "type": "datetime" }
+      ]
+    },
+    {
+      "id": "refund",
+      "type": "entity",
+      "label": "退款单 refund",
+      "fields": [
+        { "name": "id", "type": "bigint", "key": "PK" },
+        { "name": "order_id", "type": "bigint", "key": "FK" },
+        { "name": "amount", "type": "decimal" },
+        { "name": "reason", "type": "string" }
+      ]
+    }
+  ],
+  "edges": [
+    { "from": "user", "to": "address", "label": "拥有", "cardinality": "||--o{" },
+    { "from": "user", "to": "order", "label": "下单", "cardinality": "||--o{" },
+    { "from": "address", "to": "order", "label": "用于", "cardinality": "||--o{" },
+    { "from": "order", "to": "order_item", "label": "包含", "cardinality": "||--o{" },
+    { "from": "order", "to": "coupon", "label": "核销", "cardinality": "}o--o|" },
+    { "from": "order", "to": "refund", "label": "发起", "cardinality": "||--o{" },
+    { "from": "product", "to": "sku", "label": "有规格", "cardinality": "||--o{" },
+    { "from": "sku", "to": "order_item", "label": "被购买", "cardinality": "||--o{" },
+    { "from": "category", "to": "product", "label": "归类", "cardinality": "||--o{" },
+    { "from": "category", "to": "category", "label": "父子类目", "cardinality": "||--o{" }
+  ]
+}

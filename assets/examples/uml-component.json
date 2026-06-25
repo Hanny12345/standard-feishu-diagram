@@ -1,0 +1,17 @@
+{
+  "title": "AI Fill Component Diagram",
+  "diagramType": "uml-component",
+  "nodes": [
+    { "id": "assistant", "type": "component", "label": "Assistant UI" },
+    { "id": "fill", "type": "component", "label": "Fill service" },
+    { "id": "rules", "type": "component", "label": "Rule engine" },
+    { "id": "model", "type": "component", "label": "LLM provider", "external": true },
+    { "id": "db", "type": "database", "label": "Draft DB" }
+  ],
+  "edges": [
+    { "from": "assistant", "to": "fill", "label": "submit task" },
+    { "from": "fill", "to": "model", "label": "extract fields" },
+    { "from": "fill", "to": "rules", "label": "validate" },
+    { "from": "fill", "to": "db", "label": "persist draft" }
+  ]
+}

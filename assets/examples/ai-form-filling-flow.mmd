@@ -1,0 +1,14 @@
+flowchart TD
+  start[用户发起填单] -->|打开助手| collect_input[收集意图与附件]
+  collect_input -->|提交文本/文件| parse_context[AI 解析表单上下文]
+  parse_context -->|抽取字段| enough_info{信息是否完整？}
+  enough_info -->|是| retrieve_rules[检索规则与历史样本]
+  enough_info -->|否| ask_more[提示用户补充信息]
+  retrieve_rules -->|返回规则和样本| generate_draft[生成表单草稿]
+  generate_draft -->|展示草稿| user_confirm{用户是否确认？}
+  user_confirm -->|确认| validate[字段与规则校验]
+  user_confirm -->|需修改| revise[用户修改或要求重填]
+  validate -->|执行校验| valid{校验是否通过？}
+  valid -->|是| submit[提交业务系统]
+  valid -->|否| manual_review[转人工处理]
+  submit -->|提交成功| finish[填单完成]

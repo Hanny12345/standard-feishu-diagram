@@ -1,0 +1,20 @@
+@startuml
+title Order fulfillment swimlane
+
+|User|
+start
+:Submit order;
+
+|App|
+:Validate checkout;
+
+|Order Service|
+:Create order;
+
+|Warehouse|
+:Reserve inventory;
+
+|Order Service|
+:Ready to fulfill;
+stop
+@enduml

@@ -1,0 +1,21 @@
+{
+  "title": "Task lifecycle state machine",
+  "diagramType": "state-machine",
+  "direction": "LR",
+  "nodes": [
+    { "id": "new", "type": "start", "label": "New" },
+    { "id": "assigned", "type": "state", "label": "Assigned" },
+    { "id": "doing", "type": "state", "label": "In progress" },
+    { "id": "blocked", "type": "state", "label": "Blocked" },
+    { "id": "done", "type": "terminal", "label": "Done" },
+    { "id": "canceled", "type": "terminal", "label": "Canceled" }
+  ],
+  "edges": [
+    { "from": "new", "to": "assigned", "label": "assignee_added" },
+    { "from": "assigned", "to": "doing", "label": "work_started" },
+    { "from": "doing", "to": "blocked", "label": "blocker_found", "kind": "error" },
+    { "from": "blocked", "to": "doing", "label": "blocker_resolved" },
+    { "from": "doing", "to": "done", "label": "completed" },
+    { "from": "assigned", "to": "canceled", "label": "cancel_requested", "kind": "error" }
+  ]
+}

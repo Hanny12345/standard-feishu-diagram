@@ -1,0 +1,36 @@
+{
+  "title": "AI 填单流程图",
+  "diagramType": "flowchart",
+  "direction": "LR",
+  "nodes": [
+    { "id": "start", "type": "start", "label": "用户发起填单" },
+    { "id": "collect_input", "type": "process", "label": "收集意图与附件" },
+    { "id": "parse_context", "type": "process", "label": "AI 解析表单上下文" },
+    { "id": "enough_info", "type": "decision", "label": "信息是否完整？" },
+    { "id": "ask_more", "type": "manual", "label": "提示用户补充信息" },
+    { "id": "retrieve_rules", "type": "process", "label": "检索规则与历史样本" },
+    { "id": "generate_draft", "type": "process", "label": "生成表单草稿" },
+    { "id": "user_confirm", "type": "decision", "label": "用户是否确认？" },
+    { "id": "revise", "type": "manual", "label": "用户修改或要求重填" },
+    { "id": "validate", "type": "process", "label": "字段与规则校验" },
+    { "id": "valid", "type": "decision", "label": "校验是否通过？" },
+    { "id": "manual_review", "type": "manual", "label": "转人工处理" },
+    { "id": "submit", "type": "process", "label": "提交业务系统" },
+    { "id": "end", "type": "end", "label": "填单完成" }
+  ],
+  "edges": [
+    { "from": "start", "to": "collect_input", "label": "打开助手" },
+    { "from": "collect_input", "to": "parse_context", "label": "提交文本/文件" },
+    { "from": "parse_context", "to": "enough_info", "label": "抽取字段" },
+    { "from": "enough_info", "to": "retrieve_rules", "label": "是", "kind": "condition" },
+    { "from": "enough_info", "to": "ask_more", "label": "否", "kind": "condition" },
+    { "from": "retrieve_rules", "to": "generate_draft", "label": "返回规则和样本" },
+    { "from": "generate_draft", "to": "user_confirm", "label": "展示草稿" },
+    { "from": "user_confirm", "to": "validate", "label": "确认", "kind": "condition" },
+    { "from": "user_confirm", "to": "revise", "label": "需修改", "kind": "condition" },
+    { "from": "validate", "to": "valid", "label": "执行校验" },
+    { "from": "valid", "to": "submit", "label": "是", "kind": "condition" },
+    { "from": "valid", "to": "manual_review", "label": "否", "kind": "error" },
+    { "from": "submit", "to": "end", "label": "提交成功" }
+  ]
+}

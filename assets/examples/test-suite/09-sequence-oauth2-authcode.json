@@ -1,0 +1,28 @@
+{
+  "title": "OAuth2 授权码模式完整时序",
+  "diagramType": "sequence",
+  "participants": [
+    { "id": "user", "label": "资源所有者(用户)" },
+    { "id": "browser", "label": "浏览器(前端)" },
+    { "id": "client", "label": "客户端应用" },
+    { "id": "auth", "label": "授权服务器(Auth)" },
+    { "id": "resource", "label": "资源服务器(API)" }
+  ],
+  "messages": [
+    { "from": "user", "to": "browser", "label": "点击「用第三方账号登录」" },
+    { "from": "browser", "to": "client", "label": "进入受保护页面" },
+    { "from": "client", "to": "browser", "label": "302 重定向到授权端点(response_type=code)" },
+    { "from": "browser", "to": "auth", "label": "GET /authorize 携带 client_id 与回调" },
+    { "from": "auth", "to": "user", "label": "展示授权同意页" },
+    { "from": "user", "to": "auth", "label": "登录并点击「同意授权」" },
+    { "from": "auth", "to": "browser", "label": "302 回调 redirect_uri 携带 code", "kind": "async" },
+    { "from": "browser", "to": "client", "label": "回调请求带 authorization_code" },
+    { "from": "client", "to": "auth", "label": "POST /token 用 code+client_secret 换令牌", "kind": "sync" },
+    { "from": "auth", "to": "client", "label": "返回 access_token + refresh_token", "kind": "return" },
+    { "from": "client", "to": "resource", "label": "GET /api/user Bearer access_token", "kind": "sync" },
+    { "from": "resource", "to": "client", "label": "返回用户资料", "kind": "return" },
+    { "from": "client", "to": "browser", "label": "建立本地会话并登录成功" },
+    { "from": "client", "to": "auth", "label": "access_token 过期，用 refresh_token 续期", "kind": "sync" },
+    { "from": "auth", "to": "client", "label": "返回新的 access_token", "kind": "return" }
+  ]
+}

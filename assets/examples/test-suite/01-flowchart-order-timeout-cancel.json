@@ -1,0 +1,37 @@
+{
+  "title": "电商订单超时自动取消流程",
+  "diagramType": "flowchart",
+  "direction": "TB",
+  "nodes": [
+    { "id": "start", "type": "start", "label": "订单创建成功，进入待支付" },
+    { "id": "timer", "type": "process", "label": "启动 30 分钟支付倒计时" },
+    { "id": "check_pay", "type": "decision", "label": "支付到账？" },
+    { "id": "check_timeout", "type": "decision", "label": "是否已超时？" },
+    { "id": "confirm_paid", "type": "process", "label": "确认支付，推送商家接单" },
+    { "id": "cancel", "type": "process", "label": "标记订单为交易关闭", "critical": true },
+    { "id": "refund_stock", "type": "process", "label": "回滚预占库存", "critical": true },
+    { "id": "check_prepay", "type": "decision", "label": "是否已冻结预付款/优惠券？" },
+    { "id": "release_coupon", "type": "process", "label": "解冻优惠券与预付款", "critical": true },
+    { "id": "compensate", "type": "manual", "label": "对账补偿异常预扣" },
+    { "id": "notify_user", "type": "process", "label": "通知用户订单已取消" },
+    { "id": "end_paid", "type": "end", "label": "进入履约流程" },
+    { "id": "end_cancel", "type": "end", "label": "订单关闭完成" }
+  ],
+  "edges": [
+    { "from": "start", "to": "timer", "label": "创建订单事件" },
+    { "from": "timer", "to": "check_pay", "label": "定时轮询支付状态" },
+    { "from": "check_pay", "to": "confirm_paid", "label": "已支付", "kind": "condition" },
+    { "from": "check_pay", "to": "check_timeout", "label": "未支付", "kind": "condition" },
+    { "from": "confirm_paid", "to": "end_paid", "label": "支付成功事件" },
+    { "from": "check_timeout", "to": "timer", "label": "未超时，继续等待", "kind": "condition" },
+    { "from": "check_timeout", "to": "cancel", "label": "已超时 30 分钟", "kind": "error" },
+    { "from": "cancel", "to": "refund_stock", "label": "触发取消事件" },
+    { "from": "refund_stock", "to": "check_prepay", "label": "库存已回滚" },
+    { "from": "check_prepay", "to": "release_coupon", "label": "存在冻结资产", "kind": "condition" },
+    { "from": "check_prepay", "to": "notify_user", "label": "无冻结资产", "kind": "condition" },
+    { "from": "release_coupon", "to": "notify_user", "label": "资产已解冻" },
+    { "from": "refund_stock", "to": "compensate", "label": "库存回滚失败", "kind": "error" },
+    { "from": "compensate", "to": "notify_user", "label": "人工补偿完成" },
+    { "from": "notify_user", "to": "end_cancel", "label": "取消完成事件" }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "title": "秒杀抢购服务依赖图",
+  "diagramType": "service-dependency",
+  "direction": "LR",
+  "nodes": [
+    { "id": "gateway", "type": "service", "label": "API 网关", "description": "鉴权、限流、路由", "critical": true },
+    { "id": "seckill", "type": "service", "label": "秒杀服务", "description": "抢购编排、防刷、令牌校验", "critical": true },
+    { "id": "product", "type": "service", "label": "商品服务", "description": "活动商品与场次" },
+    { "id": "inventory", "type": "service", "label": "库存服务", "description": "预扣与回滚", "critical": true },
+    { "id": "coupon", "type": "service", "label": "优惠券服务", "description": "领取与核销" },
+    { "id": "risk", "type": "service", "label": "风控服务", "description": "黑名单、人机校验" },
+    { "id": "order", "type": "service", "label": "订单服务", "description": "下单、超时关单" },
+    { "id": "user", "type": "service", "label": "用户服务", "description": "会员等级、地址" },
+    { "id": "mysql", "type": "database", "label": "MySQL 集群", "description": "商品/订单/库存主库" },
+    { "id": "redis", "type": "database", "label": "Redis", "description": "库存余量、令牌、缓存" },
+    { "id": "mq", "type": "queue", "label": "消息队列 Kafka", "description": "异步下单、削峰" },
+    { "id": "es", "type": "database", "label": "Elasticsearch", "description": "搜索与会场筛选" },
+    { "id": "payment", "type": "external", "label": "支付中心", "external": true },
+    { "id": "idgen", "type": "external", "label": "发号器", "description": "全局订单号", "external": true },
+    { "id": "wms", "type": "external", "label": "WMS 仓储", "external": true }
+  ],
+  "edges": [
+    { "from": "gateway", "to": "seckill", "label": "转发抢购请求" },
+    { "from": "gateway", "to": "product", "label": "查询活动会场" },
+    { "from": "seckill", "to": "risk", "label": "提交风控校验" },
+    { "from": "seckill", "to": "user", "label": "校验会员资格" },
+    { "from": "seckill", "to": "inventory", "label": "Redis 预扣库存" },
+    { "from": "seckill", "to": "coupon", "label": "锁定并核销券" },
+    { "from": "seckill", "to": "mq", "label": "投递异步下单消息", "kind": "async" },
+    { "from": "mq", "to": "order", "label": "消费创建订单", "kind": "async" },
+    { "from": "order", "to": "idgen", "label": "申请订单号" },
+    { "from": "order", "to": "mysql", "label": "持久化订单", "kind": "data" },
+    { "from": "order", "to": "payment", "label": "发起收款" },
+    { "from": "order", "to": "inventory", "label": "扣减实库存" },
+    { "from": "order", "to": "wms", "label": "下发发货单", "kind": "async" },
+    { "from": "inventory", "to": "redis", "label": "余量计数", "kind": "data" },
+    { "from": "inventory", "to": "mysql", "label": "库存主从同步", "kind": "data" },
+    { "from": "product", "to": "es", "label": "同步商品索引", "kind": "data" },
+    { "from": "inventory", "to": "seckill", "label": "预扣失败回滚", "kind": "error" }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "AI Fill Priority Matrix",
+  "diagramType": "priority-matrix",
+  "axes": { "x": "Effort", "y": "Impact" },
+  "quadrants": ["Quick wins", "Strategic bets", "Fill-ins", "Question marks"],
+  "items": [
+    { "id": "draft", "label": "Auto draft", "x": 0.34, "y": 0.82 },
+    { "id": "rules", "label": "Rule library", "x": 0.58, "y": 0.72 },
+    { "id": "audit", "label": "Audit trail", "x": 0.44, "y": 0.48 },
+    { "id": "market", "label": "Provider marketplace", "x": 0.82, "y": 0.58 }
+  ]
+}

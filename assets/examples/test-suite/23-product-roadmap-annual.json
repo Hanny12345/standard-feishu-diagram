@@ -1,0 +1,34 @@
+{
+  "title": "产品年度路线图",
+  "diagramType": "product-roadmap",
+  "phases": [
+    {
+      "id": "now",
+      "label": "Now · Q3 在做",
+      "items": [
+        { "label": "协同编辑实时性升级", "outcome": "多人协作冲突率降 60%", "status": "doing" },
+        { "label": "移动端体验重构", "outcome": "移动端留存 +8%", "status": "doing" },
+        { "label": "权限体系精细化", "outcome": "企业版安全合规达标", "status": "doing" }
+      ]
+    },
+    {
+      "id": "next",
+      "label": "Next · Q4 计划",
+      "items": [
+        { "label": "AI 写作助手 2.0", "outcome": "长文生成与多轮改写", "status": "planned" },
+        { "label": "智能知识库搜索", "outcome": "语义检索+问答", "status": "planned" },
+        { "label": "开放平台 v1", "outcome": "Webhook/应用市场", "status": "risk" },
+        { "label": "海外多语言版", "outcome": "英/日双语上线", "status": "planned" }
+      ]
+    },
+    {
+      "id": "later",
+      "label": "Later · 明年探索",
+      "items": [
+        { "label": "知识图谱", "outcome": "文档实体关系挖掘", "status": "exploring" },
+        { "label": "行业解决方案", "outcome": "教育/医疗垂直包", "status": "exploring" },
+        { "label": "Agent 自动化", "outcome": "文档驱动的工作流", "status": "exploring" }
+      ]
+    }
+  ]
+}

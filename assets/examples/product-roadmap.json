@@ -1,0 +1,29 @@
+{
+  "title": "AI Fill Product Roadmap",
+  "diagramType": "product-roadmap",
+  "phases": [
+    {
+      "id": "now",
+      "label": "Now",
+      "items": [
+        { "label": "Stabilize field extraction", "outcome": "Higher draft accuracy", "status": "doing" },
+        { "label": "Feishu editable output", "outcome": "Users can adjust diagrams", "status": "doing" }
+      ]
+    },
+    {
+      "id": "next",
+      "label": "Next",
+      "items": [
+        { "label": "Rule library", "outcome": "Reusable validation logic" },
+        { "label": "Approval handoff", "outcome": "Clear manual fallback" }
+      ]
+    },
+    {
+      "id": "later",
+      "label": "Later",
+      "items": [
+        { "label": "Provider marketplace", "outcome": "More integration coverage" }
+      ]
+    }
+  ]
+}

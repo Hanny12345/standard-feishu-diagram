@@ -1,0 +1,40 @@
+{
+  "title": "在线医院问诊系统 · 组件图",
+  "diagramType": "uml-component",
+  "direction": "LR",
+  "nodes": [
+    { "id": "web", "type": "component", "label": "患者 H5/Web", "description": "前端 SPA" },
+    { "id": "doc_app", "type": "component", "label": "医生工作台 App", "description": "桌面端" },
+    { "id": "gateway", "type": "component", "label": "API 网关", "critical": true },
+    { "id": "scheduling", "type": "component", "label": "排班与挂号组件" },
+    { "id": "consult", "type": "component", "label": "问诊会话组件", "critical": true },
+    { "id": "prescription", "type": "component", "label": "电子处方组件" },
+    { "id": "pharmacy", "type": "component", "label": "药品与配送组件" },
+    { "id": "emr", "type": "component", "label": "电子病历组件" },
+    { "id": "billing", "type": "component", "label": "计费与对账组件" },
+    { "id": "db", "type": "database", "label": "主数据库集群" },
+    { "id": "cache", "type": "database", "label": "Redis 缓存" },
+    { "id": "mq", "type": "queue", "label": "消息总线" },
+    { "id": "rtc", "type": "external", "label": "音视频 RTC", "external": true },
+    { "id": "pay", "type": "external", "label": "支付通道", "external": true },
+    { "id": "his", "type": "external", "label": "院内 HIS 系统", "external": true }
+  ],
+  "edges": [
+    { "from": "web", "to": "gateway", "label": "REST 调用" },
+    { "from": "doc_app", "to": "gateway", "label": "REST 调用" },
+    { "from": "gateway", "to": "scheduling", "label": "路由请求" },
+    { "from": "gateway", "to": "consult", "label": "路由请求" },
+    { "from": "gateway", "to": "prescription", "label": "路由请求" },
+    { "from": "consult", "to": "rtc", "label": "建立视频房间" },
+    { "from": "consult", "to": "emr", "label": "读写病历" },
+    { "from": "prescription", "to": "pharmacy", "label": "处方流转" },
+    { "from": "scheduling", "to": "billing", "label": "挂号计费" },
+    { "from": "billing", "to": "pay", "label": "发起支付" },
+    { "from": "consult", "to": "db", "label": "持久化会话", "kind": "data" },
+    { "from": "emr", "to": "db", "label": "持久化病历", "kind": "data" },
+    { "from": "scheduling", "to": "cache", "label": "号源余量", "kind": "data" },
+    { "from": "consult", "to": "mq", "label": "发布问诊事件", "kind": "async" },
+    { "from": "mq", "to": "emr", "label": "异步归档", "kind": "async" },
+    { "from": "emr", "to": "his", "label": "双向同步病历", "kind": "data" }
+  ]
+}
