@@ -2,7 +2,7 @@
 
 > 把模糊的文字描述、代码、API 文档或业务规则，自动转化为**标准、可评审、可在飞书白板编辑**的图表。
 
-📌 **完整说明文档**：https://ycntz0fj30bw.feishu.cn/docx/RZPfdE3nKor1uhxLu9jcmfDtnQf
+📌 **完整说明文档**：https://my.feishu.cn/wiki/JkNfw9EotibgKdkn2TRcge1znpd?from=from_copylink
 
 ---
 
