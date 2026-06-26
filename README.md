@@ -40,11 +40,14 @@ node scripts/lint-diagram-model.mjs assets/examples/refund-flow.json
 # 2. 本地渲染 SVG 预览
 node scripts/render-feishu-svg.mjs assets/examples/refund-flow.json /tmp/refund-flow.svg
 
-# 3. 写入飞书白板（需配置 whiteboard token）
-node scripts/create-feishu-diagram.mjs assets/examples/refund-flow.json --token "$FEISHU_WHITEBOARD_TOKEN"
+# 3. 安装固定版本的本地转换依赖
+npm install
 
-# 4. 仅本地环境调试（不写入飞书）
-node scripts/create-feishu-diagram.mjs assets/examples/refund-flow.json --svg-only
+# 4. 本地生成/校验（默认不写入飞书）
+node scripts/create-feishu-diagram.mjs assets/examples/refund-flow.json --svg-route
+
+# 5. 确认覆盖目标白板后再写入飞书
+node scripts/create-feishu-diagram.mjs assets/examples/refund-flow.json --write --overwrite --token "$FEISHU_WHITEBOARD_TOKEN"
 ```
 
 > `assets/examples/` 下有退款流程、泳道、时序、ER、状态机、思维导图等完整示例可直接试用。
@@ -53,14 +56,14 @@ node scripts/create-feishu-diagram.mjs assets/examples/refund-flow.json --svg-on
 
 | 脚本 | 作用 |
 | --- | --- |
-| `scripts/create-feishu-diagram.mjs` | 主入口：lint → 渲染 → 转换 → 写入飞书 → 校验绑定 |
+| `scripts/create-feishu-diagram.mjs` | 主入口：lint → 渲染 → 转换 → 可选写入飞书 → 校验绑定 |
 | `scripts/lint-diagram-model.mjs` | 校验 Diagram Model，强制执行标准规则 |
 | `scripts/render-feishu-svg.mjs` | 把模型渲染成飞书可编辑的 SVG 原生图元 |
 | `scripts/render-feishu-mermaid.mjs` | 渲染关系图为 Mermaid（走飞书对象绑定连线） |
 | `scripts/render-feishu-plantuml.mjs` | 渲染泳道图为 PlantUML partition 语法 |
 | `scripts/check-whiteboard-connectors.mjs` | 检查飞书原始 JSON，报告坐标连线 |
-| `scripts/extract-code-diagram-model.mjs` | 扫描本地代码库，生成服务依赖 Diagram Model |
-| `scripts/preflight.sh` | 检查 Node、lark-cli、飞书鉴权、whiteboard-cli |
+| `scripts/extract-code-diagram-model.mjs` | 有限扫描本地代码库，生成服务依赖 Diagram Model |
+| `scripts/preflight.sh` | 检查 Node、lark-cli、飞书鉴权、本地 whiteboard-cli |
 | `scripts/write-feishu-whiteboard.sh` | SVG 转白板 JSON 并更新飞书画板 |
 
 ## 项目结构

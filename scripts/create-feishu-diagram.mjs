@@ -27,6 +27,7 @@ const convertRaw = args.raw !== false;
 const connectorCheck = args.connectorCheck !== false;
 const workdir = path.resolve(args.outDir || fs.mkdtempSync(path.join(os.tmpdir(), "standard-feishu-diagram-")));
 fs.mkdirSync(workdir, { recursive: true });
+let whiteboardCli = "";
 
 const base = safeBaseName(modelPath);
 const svgPath = path.join(workdir, `${base}.svg`);
@@ -50,7 +51,8 @@ if (boundConnectors) {
 
 let pngPath = "";
 if (preview && !boundConnectors) {
-  const result = spawnSync("npx", ["-y", "@larksuite/whiteboard-cli@^0.2.11", "-i", svgPath, "-o", path.join(workdir, `${base}.png`), "-f", "svg"], {
+  whiteboardCli = whiteboardCli || findLocalWhiteboardCli();
+  const result = spawnSync(whiteboardCli, ["-i", svgPath, "-o", path.join(workdir, `${base}.png`), "-f", "svg"], {
     cwd: skillDir,
     encoding: "utf8",
     stdio: "pipe"
@@ -65,7 +67,8 @@ if (preview && !boundConnectors) {
 }
 
 if (convertRaw && !boundConnectors) {
-  run("npx", ["-y", "@larksuite/whiteboard-cli@^0.2.11", "-i", svgPath, "--to", "openapi", "--format", "json"], {
+  whiteboardCli = whiteboardCli || findLocalWhiteboardCli();
+  run(whiteboardCli, ["-i", svgPath, "--to", "openapi", "--format", "json"], {
     cwd: skillDir,
     stdoutFile: rawPath
   });
@@ -84,6 +87,10 @@ if (write) {
   }
   if (!token) {
     console.error("ERROR: Missing whiteboard token. Pass --token <whiteboard-token> or set FEISHU_WHITEBOARD_TOKEN.");
+    process.exit(2);
+  }
+  if (!args.overwrite) {
+    console.error("ERROR: Writing to Feishu overwrites the target whiteboard. Pass --overwrite to confirm.");
     process.exit(2);
   }
   if (!commandExists("lark-cli")) {
@@ -184,7 +191,7 @@ const summary = {
   queriedWhiteboardRaw: boundConnectors && wrote ? findFirstJson(queryRawDir) : null,
   previewPng: pngPath || null,
   wroteToFeishu: wrote,
-  whiteboardToken: wrote ? token : null,
+  whiteboardToken: wrote ? redactToken(token) : null,
   previewDir: wrote ? previewDir : null
 };
 
@@ -192,7 +199,7 @@ console.log(JSON.stringify(summary, null, 2));
 
 function parseArgs(argv) {
   const parsed = {
-    write: true,
+    write: false,
     preview: true,
     queryImage: true
   };
@@ -201,6 +208,8 @@ function parseArgs(argv) {
     if (arg === "--token") parsed.token = argv[++i];
     else if (arg === "--out-dir") parsed.outDir = argv[++i];
     else if (arg === "--idempotent-token") parsed.idempotentToken = argv[++i];
+    else if (arg === "--write") parsed.write = true;
+    else if (arg === "--overwrite") parsed.overwrite = true;
     else if (arg === "--no-write") parsed.write = false;
     else if (arg === "--no-preview") parsed.preview = false;
     else if (arg === "--no-query-image") parsed.queryImage = false;
@@ -234,13 +243,16 @@ function parseArgs(argv) {
 
 function usage() {
   console.log(`Usage:
-  node scripts/create-feishu-diagram.mjs <diagram.json> [--token <whiteboard-token>] [--out-dir <dir>]
+  node scripts/create-feishu-diagram.mjs <diagram.json> [--out-dir <dir>]
+  node scripts/create-feishu-diagram.mjs <diagram.json> --write --overwrite --token <whiteboard-token>
 
 Options:
   --token <token>             Feishu/Lark whiteboard block token. Defaults to FEISHU_WHITEBOARD_TOKEN or WHITEBOARD_TOKEN.
   --out-dir <dir>             Directory for SVG, whiteboard raw JSON, and previews.
   --idempotent-token <token>  Token for idempotent Feishu update.
-  --no-write                  Only lint, render SVG, and convert to whiteboard raw JSON.
+  --write                     Write to Feishu. Default is local render/validation only.
+  --overwrite                 Required with --write because the update replaces the target whiteboard.
+  --no-write                  Only lint, render SVG, and convert to whiteboard raw JSON. This is the default.
   --no-preview                Skip local PNG preview rendering.
   --no-query-image            Skip Feishu image query after writing.
   --no-connector-check        Skip Feishu raw connector endpoint verification.
@@ -309,6 +321,21 @@ function findFirstJson(dir) {
   if (!fs.existsSync(dir)) return null;
   const item = fs.readdirSync(dir).find((name) => name.endsWith(".json"));
   return item ? path.join(dir, item) : null;
+}
+
+function findLocalWhiteboardCli() {
+  const executable = process.platform === "win32" ? "whiteboard-cli.cmd" : "whiteboard-cli";
+  const local = path.join(skillDir, "node_modules", ".bin", executable);
+  if (fs.existsSync(local)) return local;
+  console.error("ERROR: Missing local @larksuite/whiteboard-cli. Run npm install in this skill directory first.");
+  process.exit(1);
+}
+
+function redactToken(value) {
+  if (!value) return null;
+  const tokenValue = String(value);
+  if (tokenValue.length <= 8) return "***";
+  return `${tokenValue.slice(0, 4)}...${tokenValue.slice(-4)}`;
 }
 
 function shouldUseBoundConnectors(currentModel, parsedArgs) {

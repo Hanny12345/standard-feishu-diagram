@@ -4,6 +4,9 @@ import path from "node:path";
 
 const root = process.argv[2];
 const output = process.argv[3];
+const maxFiles = Number(process.env.STANDARD_DIAGRAM_MAX_SCAN_FILES || 800);
+const maxDepth = Number(process.env.STANDARD_DIAGRAM_MAX_SCAN_DEPTH || 8);
+const maxFileBytes = Number(process.env.STANDARD_DIAGRAM_MAX_FILE_BYTES || 512 * 1024);
 
 if (!root || !output) {
   console.error("Usage: node scripts/extract-code-diagram-model.mjs <repo-or-src-dir> <output.json>");
@@ -11,7 +14,7 @@ if (!root || !output) {
 }
 
 const absRoot = path.resolve(root);
-const files = walk(absRoot).filter(isSourceFile);
+const files = walk(absRoot, 0).filter(isSourceFile);
 const packageJson = readPackageJson(absRoot);
 const nodeMap = new Map();
 const edgeMap = new Map();
@@ -66,16 +69,39 @@ fs.mkdirSync(path.dirname(path.resolve(output)), { recursive: true });
 fs.writeFileSync(output, `${JSON.stringify(model, null, 2)}\n`);
 console.log(`Wrote ${output}: ${model.nodes.length} nodes, ${model.edges.length} edges`);
 
-function walk(dir) {
-  const ignored = new Set(["node_modules", ".git", "dist", "build", ".next", "coverage", "unpackage", "vendor"]);
+function walk(dir, depth) {
+  if (depth > maxDepth) return [];
+  const ignored = new Set([
+    "node_modules",
+    ".git",
+    "dist",
+    "build",
+    ".next",
+    "coverage",
+    "unpackage",
+    "vendor",
+    ".env",
+    ".vercel",
+    ".netlify",
+    ".serverless",
+    ".sst",
+    ".aws",
+    ".ssh",
+    "secrets",
+    "secret",
+    "private",
+    "certs",
+    "credentials"
+  ]);
   const out = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (ignored.has(entry.name)) continue;
+    if (out.length >= maxFiles) break;
+    if (ignored.has(entry.name) || isSensitiveName(entry.name)) continue;
     const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) out.push(...walk(full));
-    else out.push(full);
+    if (entry.isDirectory()) out.push(...walk(full, depth + 1));
+    else if (isReasonableFile(full)) out.push(full);
   }
-  return out;
+  return out.slice(0, maxFiles);
 }
 
 function isSourceFile(file) {
@@ -84,10 +110,23 @@ function isSourceFile(file) {
 
 function safeRead(file) {
   try {
+    if (!isReasonableFile(file)) return "";
     return fs.readFileSync(file, "utf8");
   } catch {
     return "";
   }
+}
+
+function isReasonableFile(file) {
+  try {
+    return fs.statSync(file).size <= maxFileBytes;
+  } catch {
+    return false;
+  }
+}
+
+function isSensitiveName(name) {
+  return /(^\.env|secret|credential|private[-_]?key|\.pem$|\.key$|\.p12$|\.pfx$|id_rsa|id_ed25519)/i.test(name);
 }
 
 function readPackageJson(dir) {

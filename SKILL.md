@@ -43,10 +43,16 @@ and verify the result visually before writing it to Feishu.
    For `flowchart` and `decision-tree`, this command defaults to Feishu Mermaid import and must
    verify object-bound connectors:
    ```bash
-   node scripts/create-feishu-diagram.mjs path/to/diagram.json --token <whiteboard-token>
+   node scripts/create-feishu-diagram.mjs path/to/diagram.json
    ```
-   This lints the model, renders Mermaid for supported relationship diagrams, writes it to the
-   target whiteboard, queries raw JSON, and fails if connectors are coordinate-only.
+   This lints the model and renders Mermaid for supported relationship diagrams. It does not write
+   to Feishu by default.
+
+   Only write after the target whiteboard is confirmed:
+   ```bash
+   node scripts/create-feishu-diagram.mjs path/to/diagram.json --write --overwrite --token <whiteboard-token>
+   ```
+   This writes to the target whiteboard, queries raw JSON, and fails if connectors are coordinate-only.
 
    Supported bound-connector diagram types: `flowchart`, `decision-tree`, `swimlane`, `data-flow`,
    `state-machine`, `system-context`, `service-dependency`, `capability-map`, `feature-overview`,
@@ -76,7 +82,7 @@ and verify the result visually before writing it to Feishu.
    ```
    You may force the bound connector route explicitly:
    ```bash
-   node scripts/create-feishu-diagram.mjs path/to/diagram.json --token <whiteboard-token> --bound-connectors
+   node scripts/create-feishu-diagram.mjs path/to/diagram.json --bound-connectors
    ```
    Do not use `--svg-route` for standard flowcharts unless the user explicitly accepts visual-only
    coordinate connectors.
@@ -90,7 +96,8 @@ and verify the result visually before writing it to Feishu.
    ```
 10. Render and inspect a PNG preview when `@larksuite/whiteboard-cli` is available:
    ```bash
-   npx -y @larksuite/whiteboard-cli@^0.2.11 -i path/to/diagram.svg -o path/to/diagram.png -f svg
+   npm install
+   ./node_modules/.bin/whiteboard-cli -i path/to/diagram.svg -o path/to/diagram.png -f svg
    ```
 11. Fix model or layout problems, rerun the main entrypoint, then deliver the Feishu result.
 12. If the connector check reports coordinate-only connectors, do not claim the diagram has true
@@ -131,7 +138,8 @@ for explicit visual-only fallback.
 When the user does not provide a target whiteboard token, create or ask for a target Feishu doc /
 whiteboard according to the local `lark-cli` setup. Pass the target whiteboard token via
 `--token`, or set `FEISHU_WHITEBOARD_TOKEN` / `WHITEBOARD_TOKEN` in the shell. Never commit tokens,
-app secrets, cookies, or tenant-specific credentials into the skill.
+app secrets, cookies, or tenant-specific credentials into the skill. Do not print raw tokens in
+chat, logs, summaries, or generated files.
 
 ## Quality Bar
 
@@ -157,10 +165,10 @@ Every diagram must pass these checks before delivery:
 
 ## Useful Scripts
 
-- `scripts/preflight.sh`: Check Node, `lark-cli`, Feishu auth hints, and `whiteboard-cli` availability.
-- `scripts/create-feishu-diagram.mjs`: Main entrypoint. Lint, render, convert, write to Feishu, and query preview.
+- `scripts/preflight.sh`: Check Node, `lark-cli`, Feishu auth hints, and local `whiteboard-cli` availability.
+- `scripts/create-feishu-diagram.mjs`: Main entrypoint. Lint, render, convert, optionally write to Feishu, and query preview.
 - `scripts/check-whiteboard-connectors.mjs`: Inspect Feishu raw JSON and report coordinate-only connectors.
-- `scripts/extract-code-diagram-model.mjs`: Scan a local codebase and produce a service dependency Diagram Model.
+- `scripts/extract-code-diagram-model.mjs`: Scan a local codebase with file/depth/size limits and produce a service dependency Diagram Model.
 - `scripts/lint-diagram-model.mjs`: Validate the Diagram Model and enforce standard diagram rules.
 - `scripts/render-feishu-mermaid.mjs`: Render supported relationship Diagram Models to Mermaid for Feishu object-bound connectors.
 - `scripts/render-feishu-plantuml.mjs`: Render standard swimlane Diagram Models to PlantUML partition syntax.
@@ -223,9 +231,10 @@ Use the included example model to smoke-test the skill:
 ```bash
 node scripts/lint-diagram-model.mjs assets/examples/refund-flow.json
 node scripts/render-feishu-svg.mjs assets/examples/refund-flow.json /tmp/refund-flow.svg
-node scripts/create-feishu-diagram.mjs assets/examples/refund-flow.json --no-write
-node scripts/create-feishu-diagram.mjs assets/examples/refund-flow.json --token "$FEISHU_WHITEBOARD_TOKEN"
-node scripts/create-feishu-diagram.mjs assets/examples/refund-flow.json --token "$FEISHU_WHITEBOARD_TOKEN" --bound-connectors
+npm install
+node scripts/create-feishu-diagram.mjs assets/examples/refund-flow.json
+node scripts/create-feishu-diagram.mjs assets/examples/refund-flow.json --write --overwrite --token "$FEISHU_WHITEBOARD_TOKEN"
+node scripts/create-feishu-diagram.mjs assets/examples/refund-flow.json --bound-connectors
 node scripts/create-feishu-diagram.mjs assets/examples/refund-flow.json --svg-only
 node scripts/extract-code-diagram-model.mjs /path/to/repo /tmp/repo-dependencies.json
 ```

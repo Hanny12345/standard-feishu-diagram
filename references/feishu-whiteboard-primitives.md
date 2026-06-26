@@ -41,7 +41,7 @@ The normal path is:
 
 ```bash
 export FEISHU_WHITEBOARD_TOKEN="your_whiteboard_block_token"
-node scripts/create-feishu-diagram.mjs diagram.json
+node scripts/create-feishu-diagram.mjs diagram.json --write --overwrite
 ```
 
 For relationship diagram models, the normal path defaults to Feishu Mermaid import with object-bound
@@ -51,13 +51,13 @@ diagrams unless the user explicitly accepts visual-only connectors.
 Or pass the token explicitly:
 
 ```bash
-node scripts/create-feishu-diagram.mjs diagram.json --token "your_whiteboard_block_token"
+node scripts/create-feishu-diagram.mjs diagram.json --write --overwrite --token "your_whiteboard_block_token"
 ```
 
 For local debugging without writing to Feishu:
 
 ```bash
-node scripts/create-feishu-diagram.mjs diagram.json --no-write
+node scripts/create-feishu-diagram.mjs diagram.json
 ```
 
 For local debugging when `@larksuite/whiteboard-cli` cannot be downloaded:
@@ -88,7 +88,7 @@ the components are not truly associated.
 For supported relationship diagrams, the bound connector route is mandatory for standard output:
 
 ```bash
-node scripts/create-feishu-diagram.mjs diagram.json --token "$WHITEBOARD_TOKEN" --bound-connectors
+node scripts/create-feishu-diagram.mjs diagram.json --write --overwrite --token "$WHITEBOARD_TOKEN" --bound-connectors
 ```
 
 The main entrypoint uses this route automatically for `flowchart`, `decision-tree`, `swimlane`,

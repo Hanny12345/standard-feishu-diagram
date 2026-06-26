@@ -22,13 +22,6 @@ else
   echo "      Then run: lark-cli config init && lark-cli auth login"
 fi
 
-if command -v npx >/dev/null 2>&1; then
-  echo "OK: npx found"
-else
-  echo "ERROR: npx is required for @larksuite/whiteboard-cli."
-  exit 1
-fi
-
 if [ -n "${FEISHU_WHITEBOARD_TOKEN:-}" ]; then
   echo "OK: FEISHU_WHITEBOARD_TOKEN is set"
 elif [ -n "${WHITEBOARD_TOKEN:-}" ]; then
@@ -37,11 +30,15 @@ else
   echo "INFO: No whiteboard token env var found. Set FEISHU_WHITEBOARD_TOKEN or pass the token to write-feishu-whiteboard.sh."
 fi
 
-echo "Checking @larksuite/whiteboard-cli via npx..."
-if npx -y @larksuite/whiteboard-cli@^0.2.11 --help >/dev/null 2>&1; then
-  echo "OK: @larksuite/whiteboard-cli is available"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SKILL_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+WHITEBOARD_CLI="$SKILL_DIR/node_modules/.bin/whiteboard-cli"
+
+echo "Checking local @larksuite/whiteboard-cli..."
+if [ -x "$WHITEBOARD_CLI" ] && "$WHITEBOARD_CLI" --help >/dev/null 2>&1; then
+  echo "OK: local @larksuite/whiteboard-cli is available"
 else
-  echo "WARN: whiteboard-cli check failed. Network or npm registry access may be unavailable."
+  echo "WARN: local whiteboard-cli is unavailable. Run npm install in this skill directory."
 fi
 
 echo "Preflight complete."
